@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, useLocation, Navigate, useParams } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
-import { HomeModern } from './pages/HomeModern';
+import { HomePortal } from './pages/HomePortal';
+import { ForJukuPage } from './pages/ForJukuPage';
 import { ServiceDetailScholarly } from './pages/v2/ServiceDetailScholarly';
 import { BusinessLawScholarly } from './pages/v2/BusinessLawScholarly';
 import { PrivacyPolicyScholarly } from './pages/v2/PrivacyPolicyScholarly';
@@ -21,9 +23,11 @@ function StandaloneLayout() {
 }
 
 function ScholarlyTheme() {
-  // Scholarly Navy is now the only theme — apply site-wide.
-  useLocation(); // re-run on navigation so SPA route changes refresh attribute
-  document.documentElement.setAttribute('data-theme', 'scholarly');
+  // Scholarly Navy is now the only theme — apply site-wide on client.
+  const location = useLocation();
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'scholarly');
+  }, [location.pathname]);
   return null;
 }
 
@@ -32,16 +36,17 @@ function RedirectV2Service() {
   return <Navigate to={`/service/${slug}`} replace />;
 }
 
-function App() {
+export function AppRoutes() {
   return (
-    <Router>
+    <>
       <PageTracker />
       <ScrollToTop />
       <ScholarlyTheme />
       <Routes>
         <Route element={<StandaloneLayout />}>
-          {/* Primary site (Modern Dark) */}
-          <Route path="/" element={<HomeModern />} />
+          {/* Main Dual-Axis Portal: Parents & Students (/) + Juku Hub (/for-juku) */}
+          <Route path="/" element={<HomePortal />} />
+          <Route path="/for-juku" element={<ForJukuPage />} />
           <Route path="/service/school-support" element={<Navigate to="/service/consulting" replace />} />
           <Route path="/service/freelance-support" element={<Navigate to="/service/consulting" replace />} />
           <Route path="/service/ai-consulting" element={<Navigate to="/service/consulting" replace />} />
@@ -62,6 +67,14 @@ function App() {
           <Route path="/v2/logo-preview" element={<Navigate to="/logo-preview" replace />} />
         </Route>
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppRoutes />
     </Router>
   );
 }

@@ -395,7 +395,7 @@ export const CaseStudyYsKokugo = () => {
                         AIEO対応の可否と優先順位は、現在のHPを確認したうえで個別にご案内します。
                     </p>
                     <div className="s-detail-cta-row">
-                        <Link to="/#contact" className="s-btn-primary">
+                        <Link to="/for-juku#contact" className="s-btn-primary">
                             無料相談を予約する<span className="arrow">→</span>
                         </Link>
                         <Link to="/service/hp-production" className="s-btn-ghost">HP制作サービスを見る</Link>

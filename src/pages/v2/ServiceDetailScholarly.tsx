@@ -5,8 +5,10 @@ import { FooterScholarly } from '../../components/scholarly/FooterScholarly';
 import { PageMotion } from '../../components/PageMotion';
 import { SCHOLARLY_SERVICES } from '../../data/scholarlyServices';
 import { MAINTENANCE_PLANS, HOME_EMPHASIS } from '../../data/maintenancePlans';
+import { HP_COMPETITOR_COMPARISON } from '../../data/portalContent';
 import MetaTags, { SITE_BASE_URL, breadcrumbJsonLd } from '../../components/MetaTags';
 import '../../styles/scholarly.css';
+import '../../styles/portal.css';
 import { DxProductGallery } from './DxProductGallery';
 import { CaseStudyBanner } from './CaseStudyYsKokugo';
 import { DeviceShowcase } from '../../components/immersive/DeviceShowcase';
@@ -18,7 +20,7 @@ const SERVICE_INDEX: Record<string, string> = {
     'sns-video': '04',
 };
 
-const CONTACT_PATH = '/#contact';
+const CONTACT_PATH = '/for-juku#contact';
 
 export const ServiceDetailScholarly = () => {
     const { slug = '' } = useParams();
@@ -38,7 +40,7 @@ export const ServiceDetailScholarly = () => {
                 url={`/service/${slug}`}
                 jsonLd={[
                     breadcrumbJsonLd([
-                        { name: 'サービス', path: '/#services' },
+                        { name: '学習塾・教室の先生へ', path: '/for-juku' },
                         { name: svc.label, path: `/service/${slug}` },
                     ]),
                     {
@@ -74,7 +76,7 @@ export const ServiceDetailScholarly = () => {
                     <nav className="s-breadcrumb">
                         <Link to="/">Home</Link>
                         <span>/</span>
-                        <Link to="/#services">Services</Link>
+                        <Link to="/for-juku">学習塾向け</Link>
                         <span>/</span>
                         <span className="current">{svc.label}</span>
                     </nav>
@@ -243,7 +245,7 @@ export const ServiceDetailScholarly = () => {
                                     <li>最初に整えるべき情報と優先順位</li>
                                     <li>対応範囲・費用・進め方の見通し</li>
                                 </ul>
-                                <Link to="/#contact" className="s-aieo-consult-cta">
+                                <Link to={CONTACT_PATH} className="s-aieo-consult-cta">
                                     自塾のAIEO対策を相談する<span aria-hidden="true">→</span>
                                 </Link>
                                 <small>30分・オンライン／相談だけでも構いません</small>
@@ -253,6 +255,49 @@ export const ServiceDetailScholarly = () => {
                 </section>
             )}
             {slug === 'hp-production' && <CaseStudyBanner />}
+
+            {slug === 'hp-production' && (
+                <section className="p-section p-section--alt" id="hp-comparison" aria-labelledby="hp-comparison-title">
+                    <div className="s-container">
+                        <div className="max-w-3xl">
+                            <p className="p-eyebrow">COMPETITOR COMPARISON · 他社比較</p>
+                            <h2 id="hp-comparison-title" className="p-h2">
+                                塾専門サブスク・一般制作会社・自作ツールとの比較。
+                            </h2>
+                            <p className="p-lead">
+                                初期13〜15万円・月額約1万円の専門サブスクや、初期30〜100万円の制作会社と比較し、初期¥19,800〜・月額¥980〜で「更新代行つき・解約消滅なし」を実現しています。
+                            </p>
+                        </div>
+
+                        <div className="p-table-wrap">
+                            <table className="p-compare-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">比較項目</th>
+                                        <th scope="col">塾専門サブスク他社</th>
+                                        <th scope="col">一般Web制作会社</th>
+                                        <th scope="col">自作ノーコードツール</th>
+                                        <th scope="col" className="is-edushift">
+                                            EduShift（学習塾特化）
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {HP_COMPETITOR_COMPARISON.map((row) => (
+                                        <tr key={row.label}>
+                                            <th scope="row">{row.label}</th>
+                                            <td>{row.jukuSub}</td>
+                                            <td>{row.agency}</td>
+                                            <td>{row.diy}</td>
+                                            <td className="is-edushift">{row.edushift}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {slug === 'sns-video' && (
                 <section className="s-sns-sample" id="sns-sample" aria-labelledby="sns-sample-title">
@@ -520,7 +565,7 @@ export const ServiceDetailScholarly = () => {
                         <Link to={CONTACT_PATH} className="s-btn-primary">
                             {svc.ctaButtonLabel ?? '無料相談を予約する'}<span className="arrow">→</span>
                         </Link>
-                        <Link to="/#services" className="s-btn-ghost">他のサービスを見る</Link>
+                        <Link to="/for-juku" className="s-btn-ghost">学習塾向けメニュー一覧へ</Link>
                     </div>
                 </div>
             </section>

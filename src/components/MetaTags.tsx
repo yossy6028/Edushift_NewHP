@@ -13,6 +13,7 @@ interface MetaTagsProps {
 export const SITE_BASE_URL = 'https://edu-shift.com';
 
 /** ホーム > … のパンくずを BreadcrumbList JSON-LD に変換するヘルパ */
+// eslint-disable-next-line react-refresh/only-export-components
 export const breadcrumbJsonLd = (items: { name: string; path?: string }[]) => ({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -32,8 +33,8 @@ const JSONLD_MARKER = 'data-page-jsonld';
 const MetaTags = ({ title, description, image, url, jsonLd }: MetaTagsProps) => {
     const location = useLocation();
 
-    const defaultTitle = "EduShift | 小規模塾・独立する先生のためのAI×Web経営パートナー";
-    const defaultDescription = "EduShiftは、小規模塾と独立する先生のための経営パートナー。コンサルティング（塾経営・独立支援・AI活用）、塾専用アプリ・ツール開発、HP制作・運用の3本柱で、AIとWebを活用した集客・業務効率化・指導品質向上を伴走支援します。";
+    const defaultTitle = "EduShift | 中学受験・高校受験の家庭学習を、AIで効率化する";
+    const defaultDescription = "中学受験・高校受験の家庭学習を、AIで効率化するEduShift。塾宿題・定期テスト計画のA/B/C優先順位仕分け（無料・登録不要）、縦書きノート対応の国語記述AI添削『Taskal AI』（約30秒採点・初回6回無料）、語彙10問反復AIで家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。";
     const defaultImage = `${SITE_BASE_URL}/ogp-image.png`;
     const baseUrl = SITE_BASE_URL;
 
