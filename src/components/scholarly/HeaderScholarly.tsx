@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Building2, ChevronDown, ArrowRight, ArrowLeft } from 'lucide-react';
 import logoImg from '../../assets/logo-shift-mark.png';
@@ -23,6 +23,11 @@ const JUKU_SUB_LINKS = [
     { label: '塾経営ガイド', to: '/guide' },
 ] as const;
 
+const subscribeHash = (onChange: () => void) => {
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+};
+
 export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
     const location = useLocation();
     const [navOpen, setNavOpen] = useState(false);
@@ -30,7 +35,16 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
     const [scrolled, setScrolled] = useState(false);
     const navRef = useRef<HTMLElement>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
+    const jukuTriggerRef = useRef<HTMLButtonElement>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
+
+    // SSRと初回ハイドレーションでハッシュ差分が起きないよう、
+    // getServerSnapshot を空文字にし、ハイドレーション後に現在のハッシュを反映する。
+    const clientHash = useSyncExternalStore(
+        subscribeHash,
+        () => location.hash || window.location.hash,
+        () => '',
+    );
 
     const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
     const isHome = mode === 'home' || normalizedPath === '/';
@@ -59,9 +73,15 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
         document.body.style.overflow = navOpen ? 'hidden' : '';
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
-                setNavOpen(false);
-                setJukuMenuOpen(false);
-                toggleRef.current?.focus();
+                if (jukuMenuOpen) {
+                    setJukuMenuOpen(false);
+                    jukuTriggerRef.current?.focus();
+                    return;
+                }
+                if (navOpen) {
+                    setNavOpen(false);
+                    toggleRef.current?.focus();
+                }
                 return;
             }
             if (event.key !== 'Tab' || !navOpen) return;
@@ -89,7 +109,7 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
             window.removeEventListener('keydown', onKeyDown);
             window.cancelAnimationFrame(focusFrame);
         };
-    }, [navOpen]);
+    }, [navOpen, jukuMenuOpen]);
 
     const closeAll = () => {
         setNavOpen(false);
@@ -99,9 +119,9 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
     const isSubLinkActive = (to: string, exact?: boolean) => {
         if (to.includes('#')) {
             const [path, hash] = to.split('#');
-            return normalizedPath === path && location.hash === `#${hash}`;
+            return normalizedPath === path && clientHash === `#${hash}`;
         }
-        if (exact) return normalizedPath === to && location.hash !== '#ai-partner';
+        if (exact) return normalizedPath === to && clientHash !== '#ai-partner';
         return normalizedPath === to || normalizedPath.startsWith(`${to}/`);
     };
 
@@ -141,6 +161,7 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
                         onMouseLeave={() => setJukuMenuOpen(false)}
                     >
                         <button
+                            ref={jukuTriggerRef}
                             type="button"
                             className={`p-juku-pill${inJukuSection ? ' is-active' : ''}`}
                             aria-expanded={jukuMenuOpen}

@@ -319,10 +319,11 @@
 }
 
 @media (max-width: 980px) {
-    .p-header {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(255, 255, 255, 0.98);
+    .p-header,
+    .theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255, 255, 255, 0.98) !important;
     }
 
     .p-header-inner {
