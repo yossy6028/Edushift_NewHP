@@ -28,13 +28,13 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                             <li><Link to="/">家庭学習AIトップ</Link></li>
                             <li>
                                 <a
-                                    href={PRODUCT_URLS.studyPlannerTools}
+                                    href={PRODUCT_URLS.aiTutorFooter}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="s-footer-ext"
-                                    onClick={() => trackParentCta('footer_study_planner', PRODUCT_URLS.studyPlannerTools)}
+                                    onClick={() => trackParentCta('footer_ai_tutor', PRODUCT_URLS.aiTutorFooter)}
                                 >
-                                    宿題仕分け＆計画プランナー<span aria-hidden="true">↗</span>
+                                    3教科AI質問『EduShift AIチューター』<span aria-hidden="true">↗</span>
                                 </a>
                             </li>
                             <li>
@@ -46,6 +46,17 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                                     onClick={() => trackParentCta('footer_taskal', PRODUCT_URLS.taskalTop)}
                                 >
                                     国語記述AI添削『Taskal AI』<span aria-hidden="true">↗</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href={PRODUCT_URLS.studyPlannerTools}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="s-footer-ext"
+                                    onClick={() => trackParentCta('footer_study_planner', PRODUCT_URLS.studyPlannerTools)}
+                                >
+                                    宿題仕分け＆計画プランナー<span aria-hidden="true">↗</span>
                                 </a>
                             </li>
                             <li><a href={parentAnchor('scenes')}>活用シーン（中受・高受）</a></li>

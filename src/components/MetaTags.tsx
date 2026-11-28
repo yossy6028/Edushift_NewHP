@@ -34,7 +34,7 @@ const MetaTags = ({ title, description, image, url, jsonLd }: MetaTagsProps) => 
     const location = useLocation();
 
     const defaultTitle = "EduShift | 中学受験・高校受験の家庭学習を、AIで効率化する";
-    const defaultDescription = "中学受験・高校受験の家庭学習を、AIで効率化するEduShift。塾宿題・定期テスト計画のA/B/C優先順位仕分け（無料・登録不要）、縦書きノート対応の国語記述AI添削『Taskal AI』（約30秒採点・初回6回無料）、語彙10問反復AIで家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。";
+    const defaultDescription = "中学受験・高校受験の家庭学習を、AIで効率化するEduShift。3教科AI質問システム『EduShift AIチューター』（算/数・英・国・初回5問無料）、国語記述AI添削『Taskal AI』（初回6回無料）、宿題仕分け＆逆算プランナー（完全無料）で家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。";
     const defaultImage = `${SITE_BASE_URL}/ogp-image.png`;
     const baseUrl = SITE_BASE_URL;
 
