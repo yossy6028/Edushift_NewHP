@@ -11,15 +11,30 @@ declare global {
       config?: Record<string, unknown>
     ) => void;
     dataLayer: unknown[];
+    [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
+/** localhost・自動テスト（navigator.webdriver）・自己除外フラグ時は送信しない */
+export const isAnalyticsBlocked = (): boolean => {
+  if (typeof window === 'undefined') return true;
+  const host = window.location?.hostname ?? '';
+  if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return true;
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return true;
+  if (window[`ga-disable-${GA_MEASUREMENT_ID}`]) return true;
+  return false;
+};
+
 // gtag が読み込まれているか（広告ブロッカー等で欠落する場合がある）
-const hasGtag = () => typeof window !== 'undefined' && typeof window.gtag === 'function';
+const canSendGtag = () =>
+  Boolean(GA_MEASUREMENT_ID) &&
+  !isAnalyticsBlocked() &&
+  typeof window !== 'undefined' &&
+  typeof window.gtag === 'function';
 
 // ページビュー計測（SPAでのルート変更時に使用）
 export const pageview = (url: string) => {
-  if (!GA_MEASUREMENT_ID || !hasGtag()) return;
+  if (!canSendGtag()) return;
   window.gtag('config', GA_MEASUREMENT_ID, {
     page_path: url,
   });
@@ -33,10 +48,12 @@ export const attachContactClickTracking = () => {
   if (typeof document === 'undefined') return () => {};
   const handler = (e: MouseEvent) => {
     const anchor = (e.target as Element | null)?.closest?.('a[href^="mailto:"], a[href^="tel:"]');
-    if (!anchor || !hasGtag()) return;
+    if (!anchor || !canSendGtag()) return;
     const href = anchor.getAttribute('href') || '';
+    const audience = anchor.getAttribute('data-audience') || (window.location.pathname.startsWith('/for-juku') || window.location.pathname.startsWith('/service') ? 'juku' : 'general');
     window.gtag('event', 'cta_click', {
       contact_method: href.startsWith('tel:') ? 'tel' : 'mailto',
+      audience,
       link_text: (anchor.textContent || '').trim().slice(0, 100),
       page_path: window.location.pathname,
     });
@@ -54,11 +71,32 @@ type GTagEvent = {
 };
 
 export const event = ({ action, category, label, value }: GTagEvent) => {
-  if (!GA_MEASUREMENT_ID) return;
+  if (!canSendGtag()) return;
   window.gtag('event', action, {
     event_category: category,
     event_label: label,
     value: value,
+  });
+};
+
+// 保護者向けCTA / 学習塾向けCTA の分離計測
+export const trackParentCta = (ctaName: string, destination: string) => {
+  if (!canSendGtag()) return;
+  window.gtag('event', 'parent_cta_click', {
+    event_category: 'parent_portal',
+    event_label: ctaName,
+    link_url: destination,
+    page_path: window.location.pathname,
+  });
+};
+
+export const trackJukuCta = (ctaName: string, destination: string) => {
+  if (!canSendGtag()) return;
+  window.gtag('event', 'juku_cta_click', {
+    event_category: 'juku_portal',
+    event_label: ctaName,
+    link_url: destination,
+    page_path: window.location.pathname,
   });
 };
 
@@ -75,12 +113,12 @@ export const trackConversion = {
 
   // CTAボタンクリック
   ctaClick: (ctaName: string, destination?: string) => {
+    if (!canSendGtag()) return;
     event({
       action: 'select_content',
       category: 'cta',
       label: ctaName,
     });
-    // クリックイベントも追加で送信
     window.gtag('event', 'click', {
       event_category: 'cta_button',
       event_label: ctaName,
@@ -90,6 +128,7 @@ export const trackConversion = {
 
   // 外部リンククリック
   outboundClick: (url: string, linkText: string) => {
+    if (!canSendGtag()) return;
     window.gtag('event', 'click', {
       event_category: 'outbound',
       event_label: linkText,

@@ -1,0 +1,116 @@
+export const CONTACT_EMAIL = 'info@edu-shift.com';
+
+export const CONTACT_URLS = {
+    jukuGeneral:
+        'mailto:info@edu-shift.com?subject=%E5%AD%A6%E7%BF%92%E5%A1%BE%E5%90%91%E3%81%91%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC&body=%E2%97%8B%E5%A1%BE%E5%90%8D%E3%83%BB%E6%95%99%E5%AE%A4%E5%90%8D%EF%BC%9A%0A%E2%97%8B%E5%9C%B0%E5%9F%9F%EF%BC%9A%0A%E2%97%8B%E7%94%9F%E5%BE%92%E6%95%B0%E3%81%AE%E7%9B%AE%E5%AE%89%EF%BC%9A%0A%E2%97%8B%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%88HP%E5%88%B6%E4%BD%9C%E3%83%BB%E5%AE%B6%E5%BA%AD%E5%AD%A6%E7%BF%92AI%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%89%EF%BC%9A%0A',
+    jukuPartner:
+        'mailto:info@edu-shift.com?subject=%E5%AE%B6%E5%BA%AD%E5%AD%A6%E7%BF%92AI%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E5%88%B6%E5%BA%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87&body=%E2%97%8B%E5%A1%BE%E5%90%8D%E3%83%BB%E6%95%99%E5%AE%A4%E5%90%8D%EF%BC%9A%0A%E2%97%8B%E5%9C%B0%E5%9F%9F%EF%BC%9A%0A%E2%97%8B%E5%AF%BE%E8%B1%A1%E5%AD%A6%E5%B9%B4%EF%BC%88%E4%B8%AD%E5%AD%A6%E5%8F%97%E9%A8%93%E3%83%BB%E9%AB%98%E6%A0%A1%E5%8F%97%E9%A8%93%E3%81%AA%E3%81%A9%EF%BC%89%EF%BC%9A%0A%E2%97%8B%E3%81%94%E8%B3%AA%E5%95%8F%E3%83%BB%E3%81%94%E5%B8%8C%E6%9C%9B%EF%BC%9A%0A',
+    jukuHp:
+        'mailto:info@edu-shift.com?subject=%E5%AD%A6%E7%BF%92%E5%A1%BE%E7%89%B9%E5%8C%96HP%E5%88%B6%E4%BD%9C%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87&body=%E2%97%8B%E5%A1%BE%E5%90%8D%E3%83%BB%E6%95%99%E5%AE%A4%E5%90%8D%EF%BC%9A%0A%E2%97%8B%E7%8F%BE%E5%9C%A8%E3%81%AEHP%20URL%EF%BC%88%E3%81%82%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0A%E2%97%8B%E6%A4%9C%E8%A8%8E%E3%83%97%E3%83%A9%E3%83%B3%EF%BC%88Light%2FStandard%2FPremium%2F%E6%9C%AA%E5%AE%9A%EF%BC%89%EF%BC%9A%0A%E2%97%8B%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A%0A',
+    parentSupport:
+        'mailto:info@edu-shift.com?subject=EduShift%20%E5%AE%B6%E5%BA%AD%E5%AD%A6%E7%BF%92AI%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B',
+} as const;
+
+export const PRODUCT_URLS = {
+    studyPlannerHero:
+        'https://edushift-study-planner.vercel.app/?utm_source=edushift_hp&utm_medium=hero_primary',
+    studyPlannerTools:
+        'https://edushift-study-planner.vercel.app/?utm_source=edushift_hp&utm_medium=tools_card',
+    studyPlannerPricing:
+        'https://edushift-study-planner.vercel.app/?utm_source=edushift_hp&utm_medium=pricing_card',
+    studyPlannerPartnerDemo:
+        'https://edushift-study-planner.vercel.app/?partner=demo&utm_source=edushift_hp&utm_medium=juku_partner_demo',
+    taskalGradingHero:
+        'https://auto-tensaku-system.vercel.app/grading?utm_source=edushift_hp&utm_medium=hero_secondary',
+    taskalGradingTools:
+        'https://auto-tensaku-system.vercel.app/grading?utm_source=edushift_hp&utm_medium=tools_card',
+    taskalTop:
+        'https://auto-tensaku-system.vercel.app/?utm_source=edushift_hp&utm_medium=pricing_card',
+    taskalPartnerDemo:
+        'https://auto-tensaku-system.vercel.app/grading?utm_source=edushift_hp&utm_medium=juku_partner_taskal',
+} as const;
+
+export type ParentFaqItem = {
+    q: string;
+    a: string;
+};
+
+export const PARENT_FAQS: ParentFaqItem[] = [
+    {
+        q: '会員登録やクレジットカード入力なしで、今すぐ試せますか？',
+        a: 'はい。「入試・定期テスト逆算＆宿題仕分けプランナー」は会員登録不要・完全無料でそのまま使えます。国語記述AI添削『Taskal AI』も、登録不要の「1タップ採点見本」に加え、メール登録のみで初回6回まで無料体験（カード登録不要）が可能です。',
+    },
+    {
+        q: 'SAPIXや早稲アカなどの塾テキスト、志望校の過去問、学校の定期テストワークでも使えますか？',
+        a: 'はい、すべて対応しています。宿題仕分けプランナーは塾の毎週の課題や中学校の定期テスト提出ワークに合わせてA（絶対死守）/ B（余力）/ C（今週は封印）へ配分できます。Taskal AIも問題文と手書き答案を選ぶだけで、市販問題集・塾テキスト・志望校過去問をそのまま採点できます。',
+    },
+    {
+        q: '縦書きノートや手書きの文字でも正しく読み取って採点できますか？',
+        a: 'はい。縦書き答案・横書き答案の両方に対応しており、ノート写真（複数枚）やPDFから読み取れます。約30秒で「内容・表現・構成」の3軸評価、減点理由、そのまま写して学べる満点の書き直し例を提示します。',
+    },
+    {
+        q: '小学生・中学生の子どもにスマホを持たせていません。親のスマホやPCで使えますか？',
+        a: 'もちろんです。保護者様のスマートフォンやPC・タブレットからそのままご利用いただけます。保護者様が宿題の仕分け計画を印刷したり、お子様の記述ノートを撮影して一緒に添削結果を確認したりする使い方が標準です。',
+    },
+    {
+        q: 'Taskal AIの買い切りプランは自動更新されますか？',
+        a: 'いいえ、買い切りプラン（30回パック ¥1,980・180日有効／入試直前3ヶ月パス ¥3,980）は自動更新されません。テスト前や入試直前期だけ必要な分を購入して使い切れます。毎月コンスタントに使う方向けの月額プラン（¥480〜¥1,580）もいつでも解約可能です。',
+    },
+    {
+        q: '学習塾・個人塾の先生向けのHP制作や、塾単位でのAI導入も相談できますか？',
+        a: 'はい。学習塾・教室の先生向けに、初期¥19,800〜・月額¥980〜の学習塾特化HP制作と、初期費用0円・管理画面設定0分で自塾生に案内できる「家庭学習AIパートナー制度」を提供しています。詳しくは「学習塾・教室の先生へ（/for-juku）」をご覧ください。',
+    },
+];
+
+export type HpComparisonRow = {
+    label: string;
+    jukuSub: string;
+    agency: string;
+    diy: string;
+    edushift: string;
+};
+
+export const HP_COMPETITOR_COMPARISON: HpComparisonRow[] = [
+    {
+        label: '初期制作費',
+        jukuSub: '13万〜15万円',
+        agency: '30万〜100万円',
+        diy: '0円（自作の手間大）',
+        edushift: '¥19,800〜（Standard ¥39,800）',
+    },
+    {
+        label: '月額保守・維持費',
+        jukuSub: '8,800〜13,200円',
+        agency: '1万〜3万円',
+        diy: '0〜3,000円台',
+        edushift: '¥980〜（更新代行・監視込み）',
+    },
+    {
+        label: '3年間の累計コスト目安',
+        jukuSub: '約45万〜63万円',
+        agency: '約66万〜208万円',
+        diy: '約0〜12万円＋先生の作業時間',
+        edushift: '約5.5万〜14.7万円（約1/5〜1/8）',
+    },
+    {
+        label: 'スマホ導線・信頼感・MEO',
+        jukuSub: '塾特化で標準対応',
+        agency: '教育現場の訴求にズレが出やすい',
+        diy: '手作り感が出やすく体験申込に繋がりにくい',
+        edushift: '現役教育者が保護者CV導線・LINE・MEO・AIEOまで設計',
+    },
+    {
+        label: '季節講習・合格実績の更新',
+        jukuSub: 'プランにより対応',
+        agency: '都度見積・追加費用が多い',
+        diy: '先生が授業後に自力で更新',
+        edushift: '月額¥980〜で「月々の更新もおまかせ」',
+    },
+    {
+        label: '解約時のサイト扱い',
+        jukuSub: '解約でサイト消滅の契約が多い',
+        agency: 'サーバー移管費が発生する場合あり',
+        diy: 'ツール依存で移行しづらい',
+        edushift: '契約期間の縛りなし・解約消滅リスクを排除',
+    },
+];

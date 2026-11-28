@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MetaTags from '../../components/MetaTags';
 import '../../styles/scholarly.css';
@@ -16,40 +16,41 @@ declare global {
     }
 }
 
-export const GaOptout = () => {
-    const [excluded, setExcluded] = useState<boolean | null>(null);
-    const [storageNote, setStorageNote] = useState('');
+const readInitialOptout = (): { excluded: boolean | null; storageNote: string } => {
+    if (typeof window === 'undefined') {
+        return { excluded: null, storageNote: '' };
+    }
+    const api = window.__edushiftOptout;
+    if (!api) {
+        return {
+            excluded: null,
+            storageNote: '計測制御スクリプトが読み込まれていません。ページを再読み込みしてください。',
+        };
+    }
+    let ls = false;
+    try {
+        localStorage.setItem('__t', '1');
+        localStorage.removeItem('__t');
+        ls = true;
+    } catch {
+        ls = false;
+    }
+    const cookieOk = navigator.cookieEnabled;
+    const storageNote =
+        ls && cookieOk
+            ? '保存先: localStorage と Cookie の両方が利用できます'
+            : ls
+                ? '保存先: localStorage のみ（Cookieが無効です）'
+                : cookieOk
+                    ? '保存先: Cookie のみ（プライベートブラウズの可能性があります）'
+                    : '⚠️ localStorage も Cookie も使えないため、設定を保存できません';
+    return { excluded: api.has(), storageNote };
+};
 
-    const refresh = useCallback(() => {
-        const api = window.__edushiftOptout;
-        if (!api) {
-            setExcluded(null);
-            setStorageNote('計測制御スクリプトが読み込まれていません。ページを再読み込みしてください。');
-            return;
-        }
-        setExcluded(api.has());
-        let ls = false;
-        try {
-            localStorage.setItem('__t', '1');
-            localStorage.removeItem('__t');
-            ls = true;
-        } catch {
-            ls = false;
-        }
-        const cookieOk = navigator.cookieEnabled;
-        setStorageNote(
-            ls && cookieOk
-                ? '保存先: localStorage と Cookie の両方が利用できます'
-                : ls
-                    ? '保存先: localStorage のみ（Cookieが無効です）'
-                    : cookieOk
-                        ? '保存先: Cookie のみ（プライベートブラウズの可能性があります）'
-                        : '⚠️ localStorage も Cookie も使えないため、設定を保存できません',
-        );
-    }, []);
+export const GaOptout = () => {
+    const [{ excluded, storageNote }] = useState(readInitialOptout);
 
     useEffect(() => {
-        refresh();
         // noindex をこのページ表示中だけ立てる
         const meta = document.createElement('meta');
         meta.name = 'robots';
@@ -58,7 +59,7 @@ export const GaOptout = () => {
         return () => {
             document.head.removeChild(meta);
         };
-    }, [refresh]);
+    }, []);
 
     // 保存したうえで再読み込みする。再読み込み時に index.html のスクリプトが
     // gtag 読み込み前に ga-disable フラグを立てるので、確実に反映される。

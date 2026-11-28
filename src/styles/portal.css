@@ -1,0 +1,817 @@
+/* ==========================================================================
+   EduShift Dual-Axis Portal Styles
+   Extends scholarly.css design tokens (Navy #0b1b3a, Teal #00a4a8, Blue #0064be)
+   ========================================================================== */
+
+:root {
+    --p-teal: #00a4a8;
+    --p-teal-brand: #2db3a0;
+    --p-teal-deep: #008084;
+    --p-teal-soft: #eaf8f7;
+    --p-blue: #1565c0;
+    --p-blue-deep: #0d47a1;
+    --p-blue-soft: #eef5fc;
+    --p-navy-900: #0b1b3a;
+    --p-navy-800: #12264d;
+    --p-navy-700: #1d3565;
+    --p-ink-900: #111827;
+    --p-ink-700: #374151;
+    --p-ink-500: #64748b;
+    --p-border: rgba(11, 27, 58, 0.12);
+    --p-surface: #f8fafc;
+}
+
+/* ---------- Header (Dual-Axis Global Navigation) ---------- */
+.p-header,
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--p-border) !important;
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) .s-brand-name {
+    color: var(--s-teal) !important;
+}
+
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) .s-brand-name em {
+    color: var(--s-blue-deep) !important;
+}
+
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) .s-brand-tag {
+    color: var(--s-ink-500) !important;
+}
+
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) .s-brand-sep {
+    background: var(--s-line-strong) !important;
+}
+
+.theme-scholarly[data-page-motion] .s-header.p-header.s-header-subpage:not(.is-scrolled) .s-nav-toggle span {
+    background: var(--p-navy-900) !important;
+}
+
+.p-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 8px 28px rgba(11, 27, 58, 0.06);
+}
+
+.p-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 88px;
+}
+
+.p-brand {
+    flex-shrink: 0;
+}
+
+.p-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+.p-nav-parent-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.p-nav-link {
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--p-navy-800);
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+
+.p-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--p-teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.p-nav-link:hover {
+    color: var(--p-teal-deep);
+}
+
+.p-nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Right-side Juku Pill + Dropdown */
+.p-juku-dropdown {
+    position: relative;
+    padding-left: 16px;
+    border-left: 1px solid var(--p-border);
+}
+
+.p-juku-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--p-navy-900);
+    background: var(--p-navy-900);
+    color: #ffffff;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.p-juku-pill:hover,
+.p-juku-pill.is-active {
+    background: var(--p-navy-700);
+    border-color: var(--p-navy-700);
+    box-shadow: 0 6px 18px rgba(11, 27, 58, 0.16);
+}
+
+.p-juku-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 310px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(11, 27, 58, 0.14);
+    background: #ffffff;
+    box-shadow: 0 22px 48px rgba(11, 27, 58, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 80;
+}
+
+/* Invisible hover bridge so moving mouse to popover never closes it */
+.p-juku-popover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+}
+
+.p-juku-dropdown.is-open .p-juku-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.p-juku-popover-label {
+    margin: 0 0 8px;
+    padding: 2px 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--p-teal-deep);
+}
+
+.p-juku-popover-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.18s ease;
+}
+
+.p-juku-popover-item:hover {
+    background: var(--p-surface);
+}
+
+.p-juku-popover-item strong {
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--p-navy-900);
+}
+
+.p-juku-popover-item span {
+    font-size: 12px;
+    color: var(--p-ink-500);
+    line-height: 1.45;
+}
+
+/* Juku Context Sub-navigation Bar */
+.p-juku-subnav {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--p-navy-900);
+    color: #ffffff;
+}
+
+.p-juku-subnav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.p-juku-subnav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.p-juku-subnav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.p-juku-subnav-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(45, 179, 160, 0.2);
+    border: 1px solid rgba(45, 179, 160, 0.45);
+    color: #80e6dc;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.p-juku-subnav-link {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.p-juku-subnav-link:hover,
+.p-juku-subnav-link.is-current {
+    color: #ffffff;
+    border-bottom-color: #2db3a0;
+}
+
+.p-juku-subnav-back {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+}
+
+.p-juku-subnav-back:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Toggle & Drawer */
+.p-nav-toggle {
+    display: none;
+}
+
+.p-mobile-drawer {
+    display: none;
+}
+
+@media (max-width: 1120px) {
+    .p-nav-parent-group {
+        gap: 16px;
+    }
+
+    .p-brand .s-brand-sep,
+    .p-brand .s-brand-tag {
+        display: none;
+    }
+}
+
+@media (max-width: 980px) {
+    .p-header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    .p-header-inner {
+        height: 76px;
+    }
+
+    .p-brand img {
+        height: 46px !important;
+    }
+
+    .p-brand .s-brand-name {
+        font-size: 24px !important;
+    }
+
+    .p-desktop-nav {
+        display: none;
+    }
+
+    .p-nav-toggle {
+        display: block;
+    }
+
+    .p-juku-subnav-back span {
+        display: none;
+    }
+
+    .p-mobile-drawer {
+        display: block;
+        position: fixed;
+        inset: 76px 0 0 0;
+        background: #ffffff;
+        overflow-y: auto;
+        padding: 20px 20px 44px;
+        transform: translateY(-120%);
+        visibility: hidden;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+        z-index: 58;
+        border-top: 1px solid var(--p-border);
+    }
+
+    .p-mobile-drawer.is-open {
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .p-mobile-section {
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid var(--p-border);
+        background: #ffffff;
+    }
+
+    .p-mobile-section-juku {
+        margin-top: 16px;
+        background: #f5f7fb;
+        border-color: rgba(11, 27, 58, 0.16);
+    }
+
+    .p-mobile-section-label {
+        margin: 0 0 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--p-teal-deep);
+    }
+
+    .p-mobile-section-juku .p-mobile-section-label {
+        color: var(--p-navy-900);
+    }
+
+    .p-mobile-links {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .p-mobile-links a {
+        display: block;
+        padding: 13px 4px;
+        border-bottom: 1px solid rgba(11, 27, 58, 0.08);
+        font-family: "Shippori Mincho", "Noto Serif JP", serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--p-navy-900);
+        text-decoration: none;
+    }
+
+    .p-mobile-links a:last-child {
+        border-bottom: 0;
+    }
+
+    .p-mobile-cta-parent,
+    .p-mobile-cta-juku {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #ffffff;
+    }
+
+    .p-mobile-cta-parent {
+        background: linear-gradient(135deg, #2db3a0 0%, #1565c0 100%);
+    }
+
+    .p-mobile-cta-juku {
+        background: var(--p-navy-900);
+    }
+}
+
+/* Subpages with Juku subnav need slightly more top padding so hero isn't tucked under */
+.theme-scholarly .s-detail-hero,
+.theme-scholarly .s-guide-hero,
+.theme-scholarly .s-case-hero {
+    padding-top: 176px;
+}
+
+@media (max-width: 980px) {
+    .theme-scholarly .s-detail-hero,
+    .theme-scholarly .s-guide-hero,
+    .theme-scholarly .s-case-hero {
+        padding-top: 152px;
+    }
+}
+
+/* ---------- Footer Enhancements ---------- */
+.p-footer-grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 44px;
+}
+
+.p-footer-tagline {
+    margin: -10px 0 12px;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.p-footer-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.85;
+    color: rgba(247, 242, 232, 0.68);
+}
+
+@media (max-width: 960px) {
+    .p-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .p-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .s-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ---------- Portal Shared Typography & Sections ---------- */
+.p-main {
+    padding-top: 88px;
+}
+
+.p-main--with-subnav {
+    padding-top: 132px;
+}
+
+@media (max-width: 980px) {
+    .p-main {
+        padding-top: 76px;
+    }
+
+    .p-main--with-subnav {
+        padding-top: 120px;
+    }
+}
+
+.p-serif {
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+}
+
+.p-en {
+    font-family: "Playfair Display", "Shippori Mincho", serif;
+}
+
+.p-section {
+    padding: 88px 0;
+}
+
+.p-section--alt {
+    background: var(--p-surface);
+    border-top: 1px solid var(--p-border);
+    border-bottom: 1px solid var(--p-border);
+}
+
+@media (max-width: 768px) {
+    .p-section {
+        padding: 64px 0;
+    }
+}
+
+.p-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--p-teal-deep);
+    margin-bottom: 14px;
+}
+
+.p-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--p-teal);
+    border-radius: 2px;
+}
+
+.p-h2 {
+    margin: 0;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--p-navy-900);
+    letter-spacing: -0.01em;
+}
+
+.p-lead {
+    margin: 16px 0 0;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--p-ink-700);
+    max-width: 720px;
+}
+
+/* Primary & Secondary CTA Buttons */
+.p-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2db3a0 0%, #1565c0 100%);
+    color: #ffffff;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(21, 101, 192, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.p-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(21, 101, 192, 0.28);
+    filter: brightness(1.03);
+}
+
+.p-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 24px;
+    border-radius: 12px;
+    border: 1.5px solid var(--p-navy-900);
+    background: #ffffff;
+    color: var(--p-navy-900);
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.p-btn-secondary:hover {
+    background: var(--p-navy-900);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.p-btn-navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 26px;
+    border-radius: 12px;
+    background: var(--p-navy-900);
+    border: 1.5px solid var(--p-navy-900);
+    color: #ffffff;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(11, 27, 58, 0.18);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.p-btn-navy:hover {
+    background: var(--p-navy-700);
+    transform: translateY(-2px);
+}
+
+/* Comparison Tables */
+.p-table-wrap {
+    margin-top: 32px;
+    overflow-x: auto;
+    border-radius: 18px;
+    border: 1px solid var(--p-border);
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(11, 27, 58, 0.05);
+}
+
+.p-compare-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.p-compare-table th,
+.p-compare-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(11, 27, 58, 0.08);
+    vertical-align: top;
+    line-height: 1.65;
+}
+
+.p-compare-table thead th {
+    background: #f3f6fb;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--p-navy-900);
+}
+
+.p-compare-table tbody th {
+    width: 170px;
+    font-weight: 700;
+    color: var(--p-navy-900);
+    background: #fafbfd;
+}
+
+.p-compare-table tbody td {
+    color: var(--p-ink-700);
+}
+
+.p-compare-table .is-edushift {
+    background: #eefaf8;
+    color: var(--p-navy-900);
+    font-weight: 700;
+    border-left: 2px solid var(--p-teal);
+    border-right: 2px solid var(--p-teal);
+}
+
+.p-compare-table thead th.is-edushift {
+    background: linear-gradient(135deg, #0b1b3a 0%, #0e4a67 100%);
+    color: #ffffff;
+    border-top: 2px solid var(--p-teal);
+}
+
+.p-compare-table tbody tr:last-child th,
+.p-compare-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.p-compare-table tbody tr:last-child td.is-edushift {
+    border-bottom: 2px solid var(--p-teal);
+}
+
+/* FAQ Accordion */
+.p-faq-list {
+    margin-top: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--p-border);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.p-faq-item {
+    border-bottom: 1px solid rgba(11, 27, 58, 0.08);
+}
+
+.p-faq-item:last-child {
+    border-bottom: 0;
+}
+
+.p-faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--p-navy-900);
+    line-height: 1.55;
+}
+
+.p-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.p-faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    display: grid;
+    place-items: center;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--p-teal-deep);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.p-faq-item[open] summary::after {
+    content: "−";
+    background: var(--p-teal-soft);
+}
+
+.p-faq-answer {
+    margin: 0;
+    padding: 0 24px 22px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--p-ink-700);
+}
+
+/* Skip Link */
+.p-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--p-navy-900);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.p-skip-link:focus {
+    left: 12px;
+}
+
+/* Responsive container padding alignment */
+@media (max-width: 640px) {
+    .s-container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .p-faq-item summary {
+        padding: 18px 18px;
+        font-size: 15px;
+    }
+
+    .p-faq-answer {
+        padding: 0 18px 18px;
+    }
+}
