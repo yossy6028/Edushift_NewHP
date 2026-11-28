@@ -26,7 +26,7 @@ import '../styles/portal.css';
 
 const FOR_JUKU_TITLE = '学習塾・教室の先生へ｜塾特化HP制作（初期¥19,800〜）・負担ゼロ家庭学習AI導入';
 const FOR_JUKU_DESC =
-    '個人塾・小規模塾の先生向け。初期¥19,800〜・月額¥980〜（「月々の更新もおまかせ」）の学習塾特化HP制作と、初期費用0円・管理画面設定0分で自塾生に案内できる『家庭学習AIパートナー制度』。塾DX・SNS動画・スポット相談もワンストップ対応。';
+    '個人塾・小規模塾の先生向け。初期¥19,800〜・月額¥980〜（「月々の更新もおまかせ」）の学習塾特化HP制作と、初期費用0円・管理画面設定0分でテスト前・自習室の3教科質問パンクを解消できる『家庭学習AIパートナー制度』。塾DX・SNS動画・スポット相談もワンストップ対応。';
 
 export const ForJukuPage = () => {
     const jsonLd = [
@@ -49,7 +49,7 @@ export const ForJukuPage = () => {
             name: '家庭学習AIパートナー制度（学習塾向け）',
             url: `${SITE_BASE_URL}/for-juku#ai-partner`,
             description:
-                '初期費用0円・管理画面の設定0分。自塾専用の案内URLを保護者に共有するだけで、生徒の宿題仕分け・定期テスト逆算・国語記述30秒AI添削を導入できる学習塾向けパートナー制度。',
+                '初期費用0円・管理画面の設定0分。自塾専用の案内URL（https://edushift-ai-tutor.vercel.app/?partner=塾コード 等）を保護者に共有するだけで、テスト前・自習室の3教科質問パンク解消、宿題仕分け・定期テスト逆算、国語記述30秒AI添削を導入できる学習塾向けパートナー制度。',
             provider: { '@id': `${SITE_BASE_URL}/#organization` },
             areaServed: { '@type': 'Country', name: '日本' },
             offers: {
@@ -176,7 +176,7 @@ export const ForJukuPage = () => {
                                     </h2>
                                     <p className="mt-2 text-sm leading-7 text-white/80">
                                         <strong className="text-[#80e6dc]">初期費用0円・管理画面の設定0分。</strong>
-                                        塾専用の案内URLを保護者に配るだけで、宿題仕分け・国語記述AI添削を導入。
+                                        塾専用の案内URLを配るだけで、テスト前・自習室の3教科AI質問（算/数・英・国）や宿題仕分け・国語記述AI添削を導入。
                                     </p>
                                 </a>
                             </div>
@@ -346,7 +346,13 @@ export const ForJukuPage = () => {
                                 先生の作業ゼロ・固定費ゼロ。『家庭学習AIパートナー制度』
                             </h2>
                             <p className="p-lead">
-                                初期費用0円・管理画面の設定0分。自塾専用の案内URLを保護者に共有するだけで、生徒の家庭での宿題仕分け・定期テスト逆算・国語記述30秒AI添削を自塾の強みとして提供できます。
+                                初期費用0円・管理画面の設定0分。自塾専用の案内URL（
+                                <code className="rounded bg-white px-1.5 py-0.5 text-[13px] font-semibold text-[#0b1b3a]">
+                                    https://edushift-ai-tutor.vercel.app/?partner=塾コード
+                                </code>
+                                ）を保護者に共有するだけで、個人塾・小規模塾の
+                                <strong className="text-[#0b1b3a]">「テスト前・自習室の質問対応パンク（算数・数学／英語／国語）」</strong>
+                                から宿題仕分け・国語記述30秒AI添削までを先生の管理負担ゼロで解消できます。
                             </p>
                         </div>
 
@@ -355,17 +361,17 @@ export const ForJukuPage = () => {
                                 {
                                     step: 'STEP 01',
                                     title: '塾専用の案内URLを発行（初期費0円）',
-                                    body: '複雑なID発行や生徒アカウント登録は不要。貴塾名が表示される専用URL（例: ?partner=塾コード）を発行します。',
+                                    body: '複雑なID発行や生徒アカウント登録は不要。貴塾名が表示される専用URL（例: https://edushift-ai-tutor.vercel.app/?partner=塾コード）を発行します。',
                                 },
                                 {
                                     step: 'STEP 02',
-                                    title: 'LINE・保護者会・面談資料で共有するだけ',
-                                    body: '管理画面への日々の入力作業は0分。定期テスト前や入塾案内時にURLを案内するだけで、保護者がスマホからすぐ使い始められます。',
+                                    title: '自習室POP・LINE・面談資料で案内するだけ',
+                                    body: '管理画面への日々の入力作業は0分。テスト前や自習室、保護者連絡LINEでURLを案内するだけで、生徒・保護者がスマホからすぐ使い始められます。',
                                 },
                                 {
                                     step: 'STEP 03',
-                                    title: '家庭学習の自走＆国語記述フォローを強化',
-                                    body: '「家での宿題が進まない」「英数は見られるが国語記述まで添削する人手がない」という個人塾の課題を、先生の残業ゼロで解決します。',
+                                    title: 'テスト前・自習室の3教科質問パンクを解消',
+                                    body: '数学・英語・国語の質問待ち行列をAIチューターが一次対応（段階ヒント＋確認類題で丸写し防止・中学受験算数の方程式禁止・既習範囲ガード付き）。先生は本質指導に集中できます。',
                                 },
                             ].map((s) => (
                                 <article
@@ -390,16 +396,21 @@ export const ForJukuPage = () => {
                                         LIVE DEMO · 今すぐ動作を確認できます
                                     </p>
                                     <h3 className="p-serif mt-2 text-2xl font-bold text-[#0b1b3a]">
-                                        保護者に共有する実画面を、そのままお試しください。
+                                        テスト前・自習室の質問対応パンクを、案内URLだけで解消。
                                     </h3>
                                     <p className="mt-3 text-sm leading-[1.85] text-[#374151]">
-                                        塾専用のパートナーパラメータ（<code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-[#0b1b3a]">?partner=demo</code>）を付けた実演URLと、国語記述AI添削『Taskal AI』の1タップ採点見本を今すぐご確認いただけます。
+                                        塾専用のパートナーURL（
+                                        <code className="break-all rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-[#0b1b3a]">
+                                            https://edushift-ai-tutor.vercel.app/?partner=塾コード
+                                        </code>
+                                        ）を案内するだけで、生徒が手元の塾テキスト・学校ワークを持ち込んで3教科AI質問（算数・数学／英語／国語）を利用できます。宿題仕分けプランナーや国語記述AI添削『Taskal AI』の実演画面もあわせてご確認いただけます。
                                     </p>
                                     <ul className="mt-4 space-y-2 text-sm text-[#1e293b]">
                                         {[
-                                            '既存ICT教材のような高額ID課金・管理画面トレーニングは不要',
-                                            '国語記述をカバーしたい個人塾・英数メインの個別指導塾に最適',
-                                            '退塾要因になりやすい「家庭学習が回らない問題」を予防',
+                                            'テスト前・自習室の「数学・英語・国語の質問待ちパンク」を先生負担ゼロで解消',
+                                            '中学受験算数の方程式禁止・高校受験の既習範囲ガード・段階ヒントで塾の指導方針を壊さない',
+                                            '既存ICT教材のような高額ID課金・管理画面トレーニングは一切不要',
+                                            '国語記述フォロー（Taskal AI）＋宿題仕分けプランナーで退塾要因を予防',
                                         ].map((item) => (
                                             <li key={item} className="flex items-start gap-2">
                                                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00a4a8]" aria-hidden="true" />
@@ -411,10 +422,25 @@ export const ForJukuPage = () => {
 
                                 <div className="flex flex-col gap-3 rounded-2xl border border-[#0b1b3a]/10 bg-[#f8fafc] p-5">
                                     <a
-                                        href={PRODUCT_URLS.studyPlannerPartnerDemo}
+                                        href={PRODUCT_URLS.aiTutorPartnerDemo}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="p-btn-primary w-full text-center"
+                                        onClick={() =>
+                                            trackJukuCta(
+                                                'for_juku_partner_ai_tutor_demo',
+                                                PRODUCT_URLS.aiTutorPartnerDemo,
+                                            )
+                                        }
+                                    >
+                                        <span>AIチューター（3教科）塾デモを見る</span>
+                                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    </a>
+                                    <a
+                                        href={PRODUCT_URLS.studyPlannerPartnerDemo}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="p-btn-secondary w-full text-center"
                                         onClick={() =>
                                             trackJukuCta(
                                                 'for_juku_partner_planner_demo',
@@ -422,7 +448,7 @@ export const ForJukuPage = () => {
                                             )
                                         }
                                     >
-                                        <span>塾パートナーモード実演デモを見る</span>
+                                        <span>宿題仕分けプランナー塾デモを見る</span>
                                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                                     </a>
                                     <a

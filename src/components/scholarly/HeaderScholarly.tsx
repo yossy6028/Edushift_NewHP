@@ -293,19 +293,34 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
                         <a href={parentAnchor('pricing')} onClick={closeAll}>料金・プラン</a>
                         <a href={parentAnchor('faq')} onClick={closeAll}>よくある質問</a>
                     </div>
-                    <a
-                        href={PRODUCT_URLS.studyPlannerHero}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-mobile-cta-parent"
-                        onClick={() => {
-                            trackParentCta('mobile_drawer_study_planner', PRODUCT_URLS.studyPlannerHero);
-                            closeAll();
-                        }}
-                    >
-                        <span>無料で宿題仕分け＆計画を作る</span>
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
+                    <div className="mt-3.5 flex flex-col gap-2.5">
+                        <a
+                            href={PRODUCT_URLS.aiTutorHero}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-mobile-cta-parent !mt-0"
+                            onClick={() => {
+                                trackParentCta('mobile_drawer_ai_tutor', PRODUCT_URLS.aiTutorHero);
+                                closeAll();
+                            }}
+                        >
+                            <span>3教科AI質問『EduShift AIチューター』を試す</span>
+                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        </a>
+                        <a
+                            href={PRODUCT_URLS.studyPlannerHero}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#0b1b3a]/25 bg-white px-4 py-3 text-xs font-bold text-[#0b1b3a] no-underline"
+                            onClick={() => {
+                                trackParentCta('mobile_drawer_study_planner', PRODUCT_URLS.studyPlannerHero);
+                                closeAll();
+                            }}
+                        >
+                            <span>無料で宿題仕分け＆逆算計画を作る</span>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                    </div>
                 </div>
 
                 <div className="p-mobile-section p-mobile-section-juku">
