@@ -25,9 +25,8 @@ import founderImg from '../assets/founder.webp';
 import '../styles/scholarly.css';
 import '../styles/portal.css';
 
-const HOME_TITLE = '中学受験・高校受験の家庭学習AI支援（宿題仕分け・国語記述添削）';
 const HOME_DESCRIPTION =
-    '中学受験（小4〜小6）・高校受験（中1〜中3）の家庭学習をAIで自走させるEduShift。塾宿題・定期テストワークのA/B/C仕分け＆14日逆算プランナー（無料・登録不要）と、縦書きノート対応の国語記述AI添削『Taskal AI』（初回6回無料・約30秒採点）。学習塾向けHP制作・AI導入にも対応。';
+    '中学受験・高校受験の家庭学習を、AIで効率化するEduShift。塾宿題・定期テスト計画のA/B/C優先順位仕分け（無料・登録不要）、縦書きノート対応の国語記述AI添削『Taskal AI』（約30秒採点・初回6回無料）、語彙10問反復AIで家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。';
 
 const PARENT_COMPARISON_ROWS = [
     {
@@ -85,7 +84,6 @@ export const HomePortal = () => {
     return (
         <div className="theme-scholarly bg-white text-[#111827] selection:bg-[#2DB3A0]/25 selection:text-[#0b1b3a]">
             <MetaTags
-                title={HOME_TITLE}
                 description={HOME_DESCRIPTION}
                 url="/"
                 jsonLd={homeJsonLd}
@@ -99,38 +97,38 @@ export const HomePortal = () => {
 
             <main id="main-content" className="p-main" tabIndex={-1}>
                 {/* =========================================================
-                    1. HERO (Above the Fold — Parent & Student Main Portal)
+                    1. HERO (Above the Fold — EduShift Core Concept)
                    ========================================================= */}
-                <section className="relative overflow-hidden border-b border-[#0b1b3a]/10 bg-[linear-gradient(180deg,#f2fbfa_0%,#ffffff_55%,#f8fafc_100%)] py-14 md:py-20 lg:py-24">
+                <section className="relative overflow-hidden border-b border-[#0b1b3a]/10 bg-[linear-gradient(180deg,#f2fbfa_0%,#ffffff_55%,#f8fafc_100%)] py-12 md:py-16 lg:py-20">
                     <div
                         className="pointer-events-none absolute -right-28 -top-28 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(45,179,160,0.16)_0%,rgba(21,101,192,0.06)_50%,transparent_72%)]"
                         aria-hidden="true"
                     />
                     <div className="s-container relative">
-                        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+                        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-11">
                             {/* Left Copy */}
                             <div>
                                 <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[#00a4a8]/30 bg-white px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.02em] text-[#007a7e] shadow-sm sm:rounded-full sm:text-xs">
                                     <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#00a4a8]" aria-hidden="true" />
                                     <span>
-                                        <span className="inline-block">中学受験（小4〜小6）・高校受験（中1〜中3）対応</span>
-                                        <span className="mx-1.5 hidden text-[#00a4a8]/50 sm:inline">|</span>
-                                        <span className="inline-block">登録不要ですぐ試せる</span>
+                                        <span className="inline-block">中学受験（小4〜小6）・高校受験（中1〜中3）</span>
+                                        <span className="mx-1.5 hidden text-[#00a4a8]/50 sm:inline">｜</span>
+                                        <span className="inline-block">登録不要ですぐ使える</span>
                                     </span>
                                 </div>
 
-                                <h1 className="p-serif mt-5 text-[28px] font-bold leading-[1.36] tracking-[-0.015em] text-[#0b1b3a] sm:text-[36px] lg:text-[42px]">
-                                    <span className="inline-block">「今日なにを優先する？」</span>
-                                    <span className="inline-block">「この記述、何点？」</span>
-                                    <br />
-                                    <span className="inline-block">家庭学習の2大ストップを、</span>
-                                    <span className="inline-block border-b-[3px] border-[#00a4a8] pb-0.5 text-[#0d47a1]">
-                                        30秒で解消する。
+                                <h1 className="p-serif mt-5 text-[27px] font-bold leading-[1.38] tracking-[-0.02em] text-[#0b1b3a] sm:text-[36px] lg:text-[40px]">
+                                    <span className="block">中学受験・高校受験の</span>
+                                    <span className="mt-1 block lg:whitespace-nowrap">
+                                        <span className="inline-block">家庭学習を、</span>
+                                        <span className="inline-block border-b-[3px] border-[#00a4a8] pb-0.5 text-[#0d47a1]">
+                                            AIで効率化する。
+                                        </span>
                                     </span>
                                 </h1>
 
-                                <p className="mt-5 max-w-[600px] text-[15px] leading-[1.88] text-[#374151] sm:text-[16px]">
-                                    膨大な塾宿題・定期テストワークの優先順位仕分けから、親が丸付けに迷う国語記述の採点・満点書き直し例まで。月数万円のコーチングに頼らず、ご家庭だけで迷わず自走できるAI学習サポートです。
+                                <p className="mt-5 max-w-[590px] text-[15px] leading-[1.88] text-[#374151] sm:text-[15.5px]">
+                                    膨大な塾宿題・定期テスト計画の「優先順位づけ」から、親が迷う国語記述の「採点・解き直し」、日々の「語彙反復」まで。勉強以外の迷う時間と親子の負担をAIが引き受け、ご家庭の学習を最短ルートへ導きます。
                                 </p>
 
                                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -181,98 +179,127 @@ export const HomePortal = () => {
                                 </dl>
                             </div>
 
-                            {/* Right Live Output Preview Card */}
-                            <div className="space-y-4">
-                                {/* Mini Preview 1: Homework Triage */}
-                                <div className="rounded-2xl border border-[#0b1b3a]/12 bg-white p-5 shadow-[0_14px_36px_rgba(11,27,58,0.08)]">
-                                    <div className="flex items-center justify-between gap-2 border-b border-[#0b1b3a]/8 pb-3">
-                                        <div className="flex items-center gap-2">
-                                            <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#eaf8f7] text-[#008084]">
-                                                <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
-                                            </span>
-                                            <div>
-                                                <p className="text-[11px] font-bold tracking-[0.06em] text-[#008084]">
-                                                    宿題仕分け＆逆算プランナー
-                                                </p>
-                                                <p className="text-xs font-bold text-[#0b1b3a]">今週の優先度仕分け（自動出力）</p>
-                                            </div>
-                                        </div>
-                                        <span className="rounded-full bg-[#eaf8f7] px-2.5 py-0.5 text-[11px] font-bold text-[#007a7e]">
-                                            無料・登録不要
-                                        </span>
+                            {/* Right Unified Platform Visual: EduShift Home Learning AI Suite */}
+                            <div className="overflow-hidden rounded-3xl border border-[#0b1b3a]/14 bg-white shadow-[0_18px_46px_rgba(11,27,58,0.10)]">
+                                {/* Suite Header */}
+                                <div className="flex items-center justify-between gap-3 bg-[linear-gradient(135deg,#0b1b3a_0%,#122f5e_100%)] px-5 py-3.5 text-white">
+                                    <div>
+                                        <p className="text-[10px] font-bold tracking-[0.14em] text-[#80e6dc]">
+                                            EDUSHIFT HOME LEARNING AI SUITE
+                                        </p>
+                                        <p className="p-serif mt-0.5 text-[14px] font-bold text-white">
+                                            家庭学習を効率化する 3つのAI基盤
+                                        </p>
                                     </div>
-
-                                    <div className="mt-3.5 space-y-2 text-xs">
-                                        <div className="flex items-start gap-2.5 rounded-xl border border-[#00a4a8]/30 bg-[#f2fbfa] px-3 py-2.5">
-                                            <span className="mt-0.5 shrink-0 rounded bg-[#008084] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                                A 絶対死守
-                                            </span>
-                                            <span className="leading-5 text-[#0b1b3a]">
-                                                <strong>算数 基本〜標準問題・漢字計算</strong>（毎日35分・月〜金で完了）
-                                            </span>
-                                        </div>
-                                        <div className="flex items-start gap-2.5 rounded-xl border border-[#1565c0]/20 bg-[#f4f8fd] px-3 py-2.5">
-                                            <span className="mt-0.5 shrink-0 rounded bg-[#1565c0] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                                B 余力
-                                            </span>
-                                            <span className="leading-5 text-[#1e293b]">
-                                                理科コアプラス復習・社会白地図（土曜午前に配置）
-                                            </span>
-                                        </div>
-                                        <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
-                                            <span className="mt-0.5 shrink-0 rounded bg-slate-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                                C 今週は封印
-                                            </span>
-                                            <span className="leading-5 text-[#475569]">
-                                                思考力発展プリント（テスト後に回して親子のパンクを防止）
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0b1b3a] px-3.5 py-2.5 text-[11.5px] text-white">
-                                        <span className="flex items-center gap-1.5 font-semibold text-[#80e6dc]">
-                                            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                                            予備枠2コマ確保＋「今日崩れた！」1タップ再配分
-                                        </span>
-                                    </div>
+                                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#80e6dc]/35 bg-white/10 px-2.5 py-1 text-[10.5px] font-bold text-[#80e6dc]">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#2db3a0]" aria-hidden="true" />
+                                        即体験OK
+                                    </span>
                                 </div>
 
-                                {/* Mini Preview 2: Taskal AI Grading */}
-                                <div className="rounded-2xl border border-[#0b1b3a]/12 bg-white p-5 shadow-[0_14px_36px_rgba(11,27,58,0.08)]">
-                                    <div className="flex items-center justify-between gap-2 border-b border-[#0b1b3a]/8 pb-3">
-                                        <div className="flex items-center gap-2">
-                                            <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#eef5fc] text-[#1565c0]">
-                                                <FileText className="h-4 w-4" aria-hidden="true" />
+                                <div className="divide-y divide-[#0b1b3a]/10 p-4 sm:p-5">
+                                    {/* Pillar 1: Planning Efficiency */}
+                                    <div className="pb-4">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#eaf8f7] text-[#008084]">
+                                                    <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
+                                                </span>
+                                                <div>
+                                                    <p className="text-[10.5px] font-bold tracking-[0.06em] text-[#008084]">
+                                                        01 計画の効率化
+                                                    </p>
+                                                    <p className="text-[13px] font-bold text-[#0b1b3a]">
+                                                        宿題仕分け＆逆算プランナー
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <span className="shrink-0 rounded-full bg-[#eaf8f7] px-2.5 py-0.5 text-[10.5px] font-bold text-[#007a7e]">
+                                                無料・登録不要
                                             </span>
-                                            <div>
-                                                <p className="text-[11px] font-bold tracking-[0.06em] text-[#1565c0]">
-                                                    国語記述AI添削『Taskal AI』
-                                                </p>
-                                                <p className="text-xs font-bold text-[#0b1b3a]">縦書きノート写真 → 約30秒で3軸採点</p>
+                                        </div>
+
+                                        <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                                            <div className="rounded-lg border border-[#00a4a8]/30 bg-[#f2fbfa] px-2 py-1.5">
+                                                <span className="block font-bold text-[#007a7e]">A 絶対死守</span>
+                                                <span className="text-[10px] text-[#374151]">基本・計算</span>
+                                            </div>
+                                            <div className="rounded-lg border border-[#1565c0]/20 bg-[#f4f8fd] px-2 py-1.5">
+                                                <span className="block font-bold text-[#1565c0]">B 余力</span>
+                                                <span className="text-[10px] text-[#374151]">復習単元</span>
+                                            </div>
+                                            <div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5">
+                                                <span className="block font-bold text-slate-600">C 封印</span>
+                                                <span className="text-[10px] text-[#475569]">発展を後回し</span>
                                             </div>
                                         </div>
-                                        <span className="rounded-full bg-[#eef5fc] px-2.5 py-0.5 text-[11px] font-bold text-[#0d47a1]">
-                                            初回6回無料
-                                        </span>
+
+                                        <p className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-[#f8fafc] px-3 py-1.5 text-[11px] font-semibold text-[#0b1b3a]">
+                                            <RefreshCw className="h-3.5 w-3.5 shrink-0 text-[#008084]" aria-hidden="true" />
+                                            <span>30秒自動仕分け ＋ 予備枠2コマ ＋ 1タップ再配分</span>
+                                        </p>
                                     </div>
 
-                                    <div className="mt-3.5 grid grid-cols-[auto_1fr] items-center gap-4">
-                                        <div className="rounded-xl border border-[#1565c0]/20 bg-[#f4f8fd] px-4 py-2.5 text-center">
-                                            <p className="text-[10px] font-bold text-[#475569]">採点結果</p>
-                                            <p className="text-2xl font-extrabold leading-tight text-[#0d47a1]">
-                                                8<span className="text-xs font-semibold text-[#64748b]"> / 10点</span>
-                                            </p>
-                                        </div>
-                                        <div className="space-y-1.5 text-xs">
-                                            <div className="flex flex-wrap gap-1.5">
-                                                <span className="rounded bg-[#eaf8f7] px-2 py-0.5 font-bold text-[#007a7e]">内容 4/5</span>
-                                                <span className="rounded bg-[#eef5fc] px-2 py-0.5 font-bold text-[#0d47a1]">表現 2/3</span>
-                                                <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-[#334155]">構成 2/2</span>
+                                    {/* Pillar 2: Grading Efficiency */}
+                                    <div className="py-4">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#eef5fc] text-[#1565c0]">
+                                                    <FileText className="h-4 w-4" aria-hidden="true" />
+                                                </span>
+                                                <div>
+                                                    <p className="text-[10.5px] font-bold tracking-[0.06em] text-[#1565c0]">
+                                                        02 丸付け・記述の効率化
+                                                    </p>
+                                                    <p className="text-[13px] font-bold text-[#0b1b3a]">
+                                                        国語記述AI添削『Taskal AI』
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <p className="leading-5 text-[#374151]">
-                                                <strong>減点理由：</strong>心情の変化のきっかけ（本文の対比）が1要素不足。
-                                                <span className="font-semibold text-[#007a7e]">満点の書き直し例つき</span>
-                                            </p>
+                                            <span className="shrink-0 rounded-full bg-[#eef5fc] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0d47a1]">
+                                                初回6回無料
+                                            </span>
+                                        </div>
+
+                                        <div className="mt-3 grid grid-cols-[auto_1fr] items-center gap-3 rounded-xl border border-[#1565c0]/15 bg-[#f8fbff] px-3 py-2.5">
+                                            <div className="rounded-lg bg-white px-3 py-1.5 text-center shadow-sm">
+                                                <p className="text-[9.5px] font-bold text-[#64748b]">約30秒採点</p>
+                                                <p className="text-xl font-extrabold leading-tight text-[#0d47a1]">
+                                                    8<span className="text-[11px] font-semibold text-[#64748b]">/10</span>
+                                                </p>
+                                            </div>
+                                            <div className="space-y-1 text-[11px]">
+                                                <div className="flex flex-wrap gap-1">
+                                                    <span className="rounded bg-[#eaf8f7] px-1.5 py-0.5 font-bold text-[#007a7e]">内容 4/5</span>
+                                                    <span className="rounded bg-[#eef5fc] px-1.5 py-0.5 font-bold text-[#0d47a1]">表現 2/3</span>
+                                                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-bold text-[#334155]">構成 2/2</span>
+                                                </div>
+                                                <p className="leading-4 text-[#374151]">
+                                                    縦書きノート写真から減点理由と<strong className="text-[#007a7e]">満点書き直し例</strong>を即提示
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Pillar 3: Vocabulary Memorization Efficiency (Compact 3rd Tier) */}
+                                    <div className="pt-3.5">
+                                        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#0b1b3a]/10 bg-[#f8fafc] px-3.5 py-2.5">
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#0b1b3a] text-[#80e6dc]">
+                                                    <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                                </span>
+                                                <div>
+                                                    <p className="text-[11.5px] font-bold text-[#0b1b3a]">
+                                                        03 暗記の効率化：ことば・熟語 10問反復AI
+                                                    </p>
+                                                    <p className="text-[10.5px] text-[#475569]">
+                                                        間違えた語彙だけ隙間5分で自動反復
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <span className="shrink-0 rounded-full border border-[#0b1b3a]/15 bg-white px-2 py-0.5 text-[10px] font-bold text-[#0b1b3a]">
+                                                順次公開
+                                            </span>
                                         </div>
                                     </div>
                                 </div>

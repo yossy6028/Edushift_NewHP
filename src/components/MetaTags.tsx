@@ -33,8 +33,8 @@ const JSONLD_MARKER = 'data-page-jsonld';
 const MetaTags = ({ title, description, image, url, jsonLd }: MetaTagsProps) => {
     const location = useLocation();
 
-    const defaultTitle = "EduShift | 中学受験・高校受験の家庭学習AI支援・学習塾向けHP制作";
-    const defaultDescription = "中学受験（小4〜小6）・高校受験（中1〜中3）の家庭学習をAIで自走させるEduShift。塾宿題のA/B/C仕分け＆逆算プランナー（無料）と国語記述AI添削『Taskal AI』を提供。学習塾向けHP制作（初期¥19,800〜・月額¥980〜）や負担ゼロの家庭学習AI導入にも対応。";
+    const defaultTitle = "EduShift | 中学受験・高校受験の家庭学習を、AIで効率化する";
+    const defaultDescription = "中学受験・高校受験の家庭学習を、AIで効率化するEduShift。塾宿題・定期テスト計画のA/B/C優先順位仕分け（無料・登録不要）、縦書きノート対応の国語記述AI添削『Taskal AI』（約30秒採点・初回6回無料）、語彙10問反復AIで家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。";
     const defaultImage = `${SITE_BASE_URL}/ogp-image.png`;
     const baseUrl = SITE_BASE_URL;
 
