@@ -90,6 +90,20 @@ export const trackParentCta = (ctaName: string, destination: string) => {
   });
 };
 
+// ストアカ講座・講師ページへの外部CTA計測（保護者ポータル指標 + GA4推奨 select_content）
+export const trackStreetAcademyCta = (ctaName: string, destination: string) => {
+  if (!canSendGtag()) return;
+  trackParentCta(ctaName, destination);
+  window.gtag('event', 'select_content', {
+    content_type: 'street_academy',
+    item_id: ctaName,
+    event_category: 'street_academy',
+    event_label: ctaName,
+    link_url: destination,
+    page_path: window.location.pathname,
+  });
+};
+
 export const trackJukuCta = (ctaName: string, destination: string) => {
   if (!canSendGtag()) return;
   window.gtag('event', 'juku_cta_click', {

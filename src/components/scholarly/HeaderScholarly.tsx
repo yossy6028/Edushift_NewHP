@@ -149,6 +149,9 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
                         <a href={parentAnchor('pricing')} className="p-nav-link" onClick={closeAll}>
                             料金・プラン
                         </a>
+                        <a href={parentAnchor('courses')} className="p-nav-link" onClick={closeAll}>
+                            AI活用講座
+                        </a>
                         <a href={parentAnchor('faq')} className="p-nav-link" onClick={closeAll}>
                             よくある質問
                         </a>
@@ -291,6 +294,7 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
                         <a href={parentAnchor('tools')} onClick={closeAll}>家庭学習AIツール</a>
                         <a href={parentAnchor('scenes')} onClick={closeAll}>活用シーン（中学受験・高校受験）</a>
                         <a href={parentAnchor('pricing')} onClick={closeAll}>料金・プラン</a>
+                        <a href={parentAnchor('courses')} onClick={closeAll}>オンラインAI活用講座（ストアカ）</a>
                         <a href={parentAnchor('faq')} onClick={closeAll}>よくある質問</a>
                     </div>
                     <div className="mt-3.5 flex flex-col gap-2.5">
