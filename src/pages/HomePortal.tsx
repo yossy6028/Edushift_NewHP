@@ -1,32 +1,27 @@
-import { lazy, Suspense, useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import {
     ArrowDown,
     ArrowRight,
     ArrowUpRight,
-    Award,
     BookOpenCheck,
     Building2,
     CalendarCheck2,
-    CheckCircle2,
+    Check,
     ExternalLink,
     FileText,
     GraduationCap,
-    Layers,
     Mail,
     MessageSquare,
-    Quote,
     RefreshCw,
-    ShieldCheck,
+    RotateCcw,
     SlidersHorizontal,
-    Sparkles,
     Star,
     Video,
 } from 'lucide-react';
 import { HeaderScholarly } from '../components/scholarly/HeaderScholarly';
 import { FooterScholarly } from '../components/scholarly/FooterScholarly';
-import { CursorFX } from '../components/immersive/CursorFX';
 import { CountUp } from '../components/CountUp';
 import MetaTags, { SITE_BASE_URL } from '../components/MetaTags';
 import {
@@ -41,22 +36,15 @@ import {
     STREET_ACADEMY_TEACHER_URL,
 } from '../data/portalContent';
 import { trackJukuCta, trackParentCta, trackStreetAcademyCta } from '../utils/gtag';
+import heroStudyImg from '../assets/editorial-hero-study.jpg';
+import appsDeskImg from '../assets/editorial-apps-desk.jpg';
+import lectureHomeImg from '../assets/editorial-lecture-home.jpg';
+import classroomImg from '../assets/service-school-students.png';
 import autoTensakuImg from '../assets/auto-tensaku-screenshot.jpg';
 import founderImg from '../assets/founder.webp';
 import '../styles/scholarly.css';
 import '../styles/portal.css';
-import '../styles/immersive.css';
 import '../styles/kinetic-home.css';
-
-const ParticleHero = lazy(() =>
-    import('../components/immersive/ParticleHero').then((m) => ({ default: m.ParticleHero })),
-);
-
-const HERO_PARTICLE_PHRASES = [
-    { text: 'OPTIMIZE' },
-    { text: 'AI × STUDY' },
-    { text: 'EduShift' },
-];
 
 const HOME_DESCRIPTION =
     'AIで、学びを最適化するEduShift。3教科AI質問『EduShift AIチューター』・国語記述AI添削『Taskal AI』・宿題仕分けプランナーの学習支援アプリ、保護者・講師向けAI活用講座（ストアカ★5.0）、学習塾特化HP制作・DX支援の3軸で教育をアップデートします。';
@@ -86,7 +74,7 @@ const APP_TABS: {
         headlineLead: '手元のテキストを撮るだけ。',
         headlineTail: '受験ルール準拠の3教科AI家庭教師。',
         summary:
-            '中学受験算数の方程式(x,y)完全禁止＆SVG図解、高校受験の既習範囲ガード＆SVOC分解を搭載。段階ヒント⇄即全開解説を1タップ切替。',
+            '中学受験算数の方程式(x,y)完全禁止＆線分図SVG、高校受験の既習範囲ガード＆SVOC分解を搭載。段階ヒント⇄即全開解説を1タップ切替。',
         chips: ['最大3枚スキャン', '方程式(x,y)禁止', '買切¥1,480〜あり'],
         ctaLabel: '3教科サンプル＆初回5問無料で試す',
         ctaUrl: PRODUCT_URLS.aiTutorHero,
@@ -124,47 +112,12 @@ const APP_TABS: {
     },
 ];
 
-const MARQUEE_ITEMS = [
-    '01 · 学習支援AIアプリ',
-    '方程式(x,y)禁止 SVG図解',
-    '国語記述 30秒AI添削',
-    '02 · AI活用オンライン講座',
-    'ストアカ 開催12回・評価★5.0',
-    '答えを先に見せないヒント設計',
-    '03 · 学習塾HP制作＆DX支援',
-    'AI経由流入 約5.7倍',
-    '家庭学習AIパートナー 初期¥0',
-];
-
-const canRunWebGL = () => {
-    if (typeof window === 'undefined') return false;
-    try {
-        return (
-            !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-            !!document.createElement('canvas').getContext('webgl2')
-        );
-    } catch {
-        return false;
-    }
-};
-
-const subscribeEmpty = () => () => {};
-
-let cachedWebGL: boolean | null = null;
-const getClientWebGL = () => {
-    if (cachedWebGL === null) {
-        cachedWebGL = canRunWebGL();
-    }
-    return cachedWebGL;
-};
-
 export const HomePortal = () => {
     const [activeApp, setActiveApp] = useState<AppTabId>('tutor');
-    const enableParticles = useSyncExternalStore(subscribeEmpty, getClientWebGL, () => false);
 
     const { scrollY } = useScroll();
-    const heroOrbY = useTransform(scrollY, [0, 700], [0, 120]);
-    const heroContentOpacity = useTransform(scrollY, [0, 620], [1, 0.3]);
+    const heroMediaY = useTransform(scrollY, [0, 760], [0, 96]);
+    const heroTextY = useTransform(scrollY, [0, 620], [0, -28]);
 
     const currentApp = APP_TABS.find((t) => t.id === activeApp) ?? APP_TABS[0];
 
@@ -183,10 +136,8 @@ export const HomePortal = () => {
     };
 
     return (
-        <div className="theme-scholarly bg-white text-[#111827] selection:bg-[#00d4c8]/25 selection:text-[#0b1b3a]">
+        <div className="theme-scholarly e-home-root selection:bg-[#f15a24]/20 selection:text-[#161614]">
             <MetaTags description={HOME_DESCRIPTION} url="/" jsonLd={homeJsonLd} />
-
-            <CursorFX />
 
             <a href="#main-content" className="p-skip-link">
                 本文へ移動
@@ -194,134 +145,55 @@ export const HomePortal = () => {
 
             <HeaderScholarly mode="home" />
 
-            <main id="main-content" className="k-main" tabIndex={-1}>
+            <main id="main-content" tabIndex={-1}>
                 {/* =========================================================
-                    HERO — Full-bleed Kinetic Motion Stage
+                    1. FULL-BLEED EDITORIAL HERO (Bottom-Left Anchored, Zero Clutter)
                    ========================================================= */}
-                <section className="k-hero">
-                    {/* Layer 1: Ambient Classroom Motion Video + Dark Scrim */}
-                    <div className="k-hero-video-wrap" aria-hidden="true">
-                        <video
-                            className="k-hero-video"
-                            src="/videos/edushift-hero-classroom.mp4"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
+                <section className="e-hero">
+                    <motion.div style={{ y: heroMediaY }} className="e-hero-media" aria-hidden="true">
+                        <img
+                            src={heroStudyImg}
+                            alt=""
+                            fetchPriority="high"
+                            className="e-hero-img"
                         />
-                        <div className="k-hero-scrim" />
-                    </div>
-
-                    {/* Layer 2: Breathing Aurora Orbs + Architectural Grid */}
-                    <div className="k-aurora k-aurora--teal" aria-hidden="true" />
-                    <div className="k-aurora k-aurora--blue" aria-hidden="true" />
-                    <div className="k-hero-grid" aria-hidden="true" />
-
-                    {/* Layer 3: Three.js 3D Particle Morph Canvas (client-only after hydration) */}
-                    {enableParticles && (
-                        <Suspense fallback={null}>
-                            <ParticleHero phrases={HERO_PARTICLE_PHRASES} />
-                        </Suspense>
-                    )}
-
-                    {/* Layer 4: Kinetic Orbital SVG Motion Graphic (Top-Right Ambient) */}
-                    <motion.div
-                        style={{ y: heroOrbY }}
-                        className="pointer-events-none absolute -right-24 top-16 z-[1] hidden h-[520px] w-[520px] opacity-40 lg:block"
-                        aria-hidden="true"
-                    >
-                        <svg viewBox="0 0 400 400" className="h-full w-full">
-                            <defs>
-                                <linearGradient id="k-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stopColor="#5ce8df" stopOpacity="0.8" />
-                                    <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.2" />
-                                    <stop offset="100%" stopColor="#5ce8df" stopOpacity="0.6" />
-                                </linearGradient>
-                            </defs>
-                            <g className="k-orbit-spin">
-                                <circle
-                                    cx="200"
-                                    cy="200"
-                                    r="172"
-                                    fill="none"
-                                    stroke="url(#k-ring-grad)"
-                                    strokeWidth="1"
-                                    strokeDasharray="6 10"
-                                />
-                                <circle cx="372" cy="200" r="4" fill="#5ce8df" />
-                                <circle cx="28" cy="200" r="3" fill="#38bdf8" />
-                            </g>
-                            <g className="k-orbit-spin-rev">
-                                <circle
-                                    cx="200"
-                                    cy="200"
-                                    r="122"
-                                    fill="none"
-                                    stroke="rgba(255,255,255,0.16)"
-                                    strokeWidth="1"
-                                    strokeDasharray="24 14"
-                                />
-                                <circle cx="200" cy="78" r="3.5" fill="#7df9f0" />
-                            </g>
-                            <circle
-                                cx="200"
-                                cy="200"
-                                r="72"
-                                fill="none"
-                                stroke="rgba(92,232,223,0.22)"
-                                strokeWidth="1"
-                            />
-                        </svg>
+                        <div className="e-hero-vignette" />
                     </motion.div>
 
-                    {/* Layer 5: Foreground Editorial Copy & 3-Pillar Interactive Dock */}
-                    <motion.div style={{ opacity: heroContentOpacity }} className="s-container relative z-10">
-                        <div className="max-w-4xl">
-                            <motion.div
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                                className="inline-flex items-center gap-2 rounded-full border border-[#5ce8df]/30 bg-white/[0.07] px-4 py-1.5 text-[11.5px] font-bold tracking-[0.16em] text-[#7df9f0] backdrop-blur-md"
-                            >
-                                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#5ce8df]" aria-hidden="true" />
-                                <span>EDUSHIFT · AI × EDUCATION STUDIO</span>
-                            </motion.div>
-
+                    <motion.div style={{ y: heroTextY }} className="s-container relative z-10">
+                        <div className="max-w-3xl">
                             <motion.h1
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 24 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                                className="p-serif mt-6 text-[42px] font-bold leading-[1.16] tracking-[-0.03em] text-white sm:text-[60px] lg:text-[78px]"
+                                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                                className="e-display text-[44px] leading-[1.06] text-white sm:text-[64px] lg:text-[78px]"
                             >
-                                <span className="block">AIで、学びを</span>
-                                <span className="k-gradient-text mt-1 inline-block">最適化する。</span>
+                                <span className="inline-block">AIで、学びを</span>
+                                <span className="inline-block">最適化する。</span>
                             </motion.h1>
 
                             <motion.p
                                 initial={{ opacity: 0, y: 16 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                                className="mt-6 max-w-2xl text-[15px] leading-[1.85] text-white/78 sm:text-[17px]"
+                                transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                                className="mt-4 max-w-xl text-[15px] font-medium leading-[1.7] text-white/88 sm:text-[17px]"
                             >
-                                家庭学習AIアプリ、保護者・講師向け実践講座、学習塾のWeb・DX支援。
+                                家庭学習AIアプリ、保護者・講師向け実践講座、学習塾支援。
                                 <br className="hidden sm:inline" />
-                                教育現場20年の知見を、迷いのない学習体験へ。
+                                現場20年の知見を、迷いのない毎日の学びへ。
                             </motion.p>
 
-                            {/* Hero Main Actions (App-First Flagship CTA + Scroll to 3 Pillars) */}
                             <motion.div
-                                initial={{ opacity: 0, y: 16 }}
+                                initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.7, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                                className="mt-8 flex flex-wrap items-center gap-3.5"
+                                transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                className="mt-7 flex flex-wrap items-center gap-4"
                             >
                                 <a
                                     href={PRODUCT_URLS.aiTutorHero}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    data-magnetic
-                                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(120deg,#00d4c8_0%,#1f8ef1_100%)] px-7 py-4 text-sm font-bold text-white shadow-[0_14px_34px_rgba(0,212,200,0.34)] transition hover:-translate-y-0.5 hover:brightness-110 sm:text-[15px]"
+                                    className="e-btn-orange"
                                     onClick={() =>
                                         trackParentCta('hero_ai_tutor', PRODUCT_URLS.aiTutorHero)
                                     }
@@ -329,141 +201,152 @@ export const HomePortal = () => {
                                     <span>AIチューターを無料で試す</span>
                                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 </a>
+
                                 <a
-                                    href="#apps"
-                                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.08] px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#5ce8df]/60 hover:bg-white/[0.14]"
+                                    href="#pillars"
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
                                 >
                                     <span>3つの領域を見る</span>
                                     <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 </a>
                             </motion.div>
-                        </div>
 
-                        {/* Interactive 3-Category Glassmorphic Dock */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                            className="mt-12 grid gap-4 md:grid-cols-3"
-                        >
-                            {[
-                                {
-                                    num: '01',
-                                    title: 'アプリによる学習支援',
-                                    desc: '3教科AI質問・国語記述30秒添削・宿題仕分け',
-                                    tag: '初回無料・登録不要あり',
-                                    href: '#apps',
-                                    Icon: Sparkles,
-                                },
-                                {
-                                    num: '02',
-                                    title: 'AIの活用講座',
-                                    desc: '保護者・受験生・講師向け 60分オンライン実践',
-                                    tag: 'ストアカ 開催12回・★5.0',
-                                    href: '#courses',
-                                    Icon: GraduationCap,
-                                },
-                                {
-                                    num: '03',
-                                    title: '学習塾支援',
-                                    desc: '塾特化HP制作・負担ゼロAI導入・業務DX',
-                                    tag: '初期¥19,800〜 / パートナー¥0',
-                                    href: '#juku',
-                                    Icon: Building2,
-                                },
-                            ].map(({ num, title, desc, tag, href, Icon }) => (
-                                <a key={num} href={href} className="k-pillar-card group block p-5 sm:p-6">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#7df9f0]">
-                                            <Icon className="h-4 w-4" aria-hidden="true" />
-                                            <span>PILLAR {num}</span>
-                                        </span>
-                                        <ArrowRight
-                                            className="h-4 w-4 text-white/45 transition duration-300 group-hover:translate-x-1 group-hover:text-[#7df9f0]"
-                                            aria-hidden="true"
-                                        />
-                                    </div>
-                                    <h2 className="p-serif mt-3 text-lg font-bold text-white sm:text-xl">
-                                        {title}
-                                    </h2>
-                                    <p className="mt-1.5 text-xs leading-relaxed text-white/70">{desc}</p>
-                                    <span className="mt-3.5 inline-block rounded-full border border-white/15 bg-white/[0.07] px-2.5 py-1 text-[10.5px] font-semibold text-white/85">
-                                        {tag}
-                                    </span>
-                                </a>
-                            ))}
-                        </motion.div>
-
-                        {/* Bottom Bar: Non-Linked Authority Badge + Scroll Indicator */}
-                        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-white/80">
-                                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/35 bg-amber-400/15 px-2.5 py-0.5 font-bold text-amber-300">
-                                    <Star className="h-3 w-3 fill-amber-300 text-amber-300" aria-hidden="true" />
-                                    <span>評価 {STREET_ACADEMY_STATS.rating}</span>
+                            {/* Non-linked Authority Micro-Row (Exact heyato.ai Rhythm) */}
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.8, delay: 0.36 }}
+                                className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] font-medium text-white/82"
+                            >
+                                <span className="inline-flex items-center gap-1.5">
+                                    <RotateCcw className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                                    <span>入会金0円・登録不要サンプルあり</span>
                                 </span>
-                                <span className="font-medium">
-                                    {STREET_ACADEMY_STATS.authoritySummary}
-                                    <span className="mx-2 text-white/30" aria-hidden="true">
-                                        ｜
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" aria-hidden="true" />
+                                    <span>
+                                        ストアカ評価 {STREET_ACADEMY_STATS.rating}（開催
+                                        {STREET_ACADEMY_STATS.eventsHeld}・受講
+                                        {STREET_ACADEMY_STATS.studentsCount}）
                                     </span>
-                                    ストアカAI学習講座 開催{STREET_ACADEMY_STATS.eventsHeld}・受講
-                                    {STREET_ACADEMY_STATS.studentsCount}
                                 </span>
-                            </div>
-
-                            <div className="hidden items-center gap-3 text-[10px] font-bold tracking-[0.22em] text-white/50 sm:flex" aria-hidden="true">
-                                <span>SCROLL</span>
-                                <span className="k-scroll-line" />
-                            </div>
+                                <span className="inline-flex items-center gap-1.5">
+                                    <GraduationCap className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                                    <span>{STREET_ACADEMY_STATS.authoritySummary}</span>
+                                </span>
+                            </motion.div>
                         </div>
                     </motion.div>
                 </section>
 
-                {/* Subtle Kinetic Marquee Strip */}
-                <div className="k-marquee" aria-hidden="true">
-                    <div className="k-marquee-track">
-                        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-                            <span
-                                key={`${item}-${i}`}
-                                className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.12em] text-white/70"
-                            >
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#00d4c8]" />
-                                <span>{item}</span>
-                            </span>
-                        ))}
+                {/* =========================================================
+                    2. EDITORIAL STATEMENT & 3-PILLAR NAVIGATION BAND
+                   ========================================================= */}
+                <section id="pillars" className="py-20 sm:py-28 scroll-mt-24">
+                    <div className="s-container">
+                        <motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                            className="mx-auto max-w-3xl text-center"
+                        >
+                            {/* Playful Editorial Sticker Badges (heyato.ai homage) */}
+                            <div className="inline-flex flex-wrap items-center justify-center gap-2">
+                                <span className="inline-block -rotate-2 rounded-xl bg-[#161614] px-3.5 py-1.5 text-[11px] font-black tracking-[0.08em] text-white shadow-sm">
+                                    DESIGNED FOR LEARNERS
+                                </span>
+                                <span className="inline-block rotate-2 rounded-xl bg-[#2b8ae2] px-3.5 py-1.5 text-[11.5px] font-extrabold text-white shadow-sm">
+                                    家庭と教室のために
+                                </span>
+                            </div>
+
+                            <h2 className="e-display mt-7 text-[32px] leading-[1.15] text-[#161614] sm:text-[48px]">
+                                迷いを削ぎ、学びだけを残す。
+                            </h2>
+
+                            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.85] text-[#63615b]">
+                                EduShiftは「アプリ」「講座」「学習塾支援」の3つの領域で、受験生・保護者・指導者の負担を最小化します。
+                            </p>
+
+                            {/* 3 Clean Category Jump Cards */}
+                            <div className="mt-10 grid gap-3 sm:grid-cols-3">
+                                {[
+                                    {
+                                        num: '01',
+                                        title: 'アプリによる学習支援',
+                                        sub: '3教科AI質問・記述添削・宿題仕分け',
+                                        href: '#apps',
+                                    },
+                                    {
+                                        num: '02',
+                                        title: 'AIの活用講座',
+                                        sub: '保護者・受験生・講師向け60分実践',
+                                        href: '#courses',
+                                    },
+                                    {
+                                        num: '03',
+                                        title: '学習塾支援',
+                                        sub: '塾特化HP制作・負担ゼロAI導入・DX',
+                                        href: '#juku',
+                                    },
+                                ].map((pillar) => (
+                                    <a
+                                        key={pillar.num}
+                                        href={pillar.href}
+                                        className="group flex flex-col justify-between rounded-[22px] border border-[#161614]/8 bg-white p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-[#161614]/20 hover:shadow-[0_16px_36px_-20px_rgba(22,22,20,0.18)]"
+                                    >
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-[11px] font-black tracking-[0.14em] text-[#f15a24]">
+                                                {pillar.num}
+                                            </span>
+                                            <ArrowRight
+                                                className="h-4 w-4 text-[#9a9790] transition group-hover:translate-x-1 group-hover:text-[#161614]"
+                                                aria-hidden="true"
+                                            />
+                                        </div>
+                                        <div className="mt-4">
+                                            <p className="text-[16px] font-extrabold tracking-[-0.02em] text-[#161614]">
+                                                {pillar.title}
+                                            </p>
+                                            <p className="mt-1 text-xs leading-relaxed text-[#63615b]">
+                                                {pillar.sub}
+                                            </p>
+                                        </div>
+                                    </a>
+                                ))}
+                            </div>
+                        </motion.div>
                     </div>
-                </div>
+                </section>
 
                 {/* =========================================================
-                    PILLAR 01 — アプリによる学習支援 (#apps)
+                    3. CATEGORY 01 — アプリによる学習支援 (#apps)
                    ========================================================= */}
-                <section id="apps" className="relative overflow-hidden bg-white py-20 sm:py-28 scroll-mt-20">
-                    {/* Backward-compatible anchor targets */}
+                <section id="apps" className="py-12 sm:py-20 scroll-mt-24">
                     <span id="tools" className="sr-only" aria-hidden="true" />
                     <span id="scenes" className="sr-only" aria-hidden="true" />
                     <span id="pricing" className="sr-only" aria-hidden="true" />
 
                     <div className="s-container">
                         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.25 }}
-                                transition={{ duration: 0.6 }}
-                                className="max-w-xl"
-                            >
-                                <p className="p-eyebrow">01 · LEARNING APPS</p>
-                                <h2 className="p-h2">アプリによる学習支援</h2>
-                                <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
-                                    中学受験・高校受験の「質問・記述採点・宿題計画」を、すぐ試せる3つのAIアプリで最適化。
+                            <div>
+                                <p className="text-xs font-black tracking-[0.14em] text-[#f15a24]">
+                                    01 · LEARNING APPS
                                 </p>
-                            </motion.div>
+                                <h2 className="e-display mt-2 text-[32px] leading-[1.12] text-[#161614] sm:text-[44px]">
+                                    アプリによる学習支援
+                                </h2>
+                                <p className="mt-2.5 text-[15px] text-[#63615b]">
+                                    質問・記述添削・宿題仕分け。今すぐ試せる3つのAIアプリ。
+                                </p>
+                            </div>
 
-                            {/* Interactive Spring-Animated App Switcher */}
+                            {/* Tactile Warm Stone Tab Switcher */}
                             <div
                                 role="tablist"
                                 aria-label="学習支援アプリの切り替え"
-                                className="inline-flex shrink-0 flex-wrap gap-1 rounded-2xl border border-[#0b1b3a]/10 bg-[#f1f5f9] p-1.5 sm:flex-nowrap"
+                                className="inline-flex shrink-0 flex-wrap gap-1 rounded-full bg-[#ece8e0] p-1.5 sm:flex-nowrap"
                             >
                                 {APP_TABS.map((tab) => {
                                     const active = tab.id === activeApp;
@@ -474,21 +357,21 @@ export const HomePortal = () => {
                                             role="tab"
                                             aria-selected={active}
                                             onClick={() => setActiveApp(tab.id)}
-                                            className={`relative whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-bold transition sm:text-[13px] ${
+                                            className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition sm:text-[13px] ${
                                                 active
-                                                    ? 'text-white'
-                                                    : 'text-[#334155] hover:text-[#0b1b3a]'
+                                                    ? 'text-[#161614]'
+                                                    : 'text-[#63615b] hover:text-[#161614]'
                                             }`}
                                         >
                                             {active && (
                                                 <motion.span
-                                                    layoutId="activeAppPill"
-                                                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                                    className="absolute inset-0 rounded-xl bg-[#0b1b3a] shadow-md"
+                                                    layoutId="editorialAppTab"
+                                                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                                                    className="absolute inset-0 rounded-full bg-white shadow-sm"
                                                 />
                                             )}
                                             <span className="relative z-10 flex items-center gap-1.5">
-                                                <span className={active ? 'text-[#5ce8df]' : 'text-[#008084]'}>
+                                                <span className="text-[11px] font-black text-[#f15a24]">
                                                     {tab.num}
                                                 </span>
                                                 <span>{tab.label}</span>
@@ -499,151 +382,150 @@ export const HomePortal = () => {
                             </div>
                         </div>
 
-                        {/* Interactive Animated Stage */}
-                        <div className="mt-10 overflow-hidden rounded-[28px] border border-[#0b1b3a]/12 bg-[linear-gradient(145deg,#ffffff_0%,#f4faf9_100%)] shadow-[0_24px_60px_-24px_rgba(11,27,58,0.14)]">
+                        {/* Large Tactile Editorial Showcase Card */}
+                        <div className="mt-8 overflow-hidden rounded-[32px] border border-[#161614]/8 bg-white shadow-[0_20px_50px_-30px_rgba(22,22,20,0.14)]">
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={currentApp.id}
-                                    initial={{ opacity: 0, y: 14 }}
+                                    initial={{ opacity: 0, y: 12 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -10 }}
-                                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                                    className="grid items-stretch lg:grid-cols-[1.02fr_0.98fr]"
+                                    exit={{ opacity: 0, y: -8 }}
+                                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                                    className="grid items-stretch lg:grid-cols-[1.04fr_0.96fr]"
                                 >
-                                    {/* Left: Interactive Motion Graphic Visual */}
-                                    <div className="relative flex flex-col justify-center overflow-hidden bg-[linear-gradient(145deg,#07142e_0%,#0f2c59_58%,#0a4a57_100%)] p-7 text-white sm:p-10">
+                                    {/* Left: Warm Editorial Visual Stage */}
+                                    <div className="relative flex min-h-[340px] flex-col justify-center overflow-hidden bg-[#f1eee8] p-6 sm:p-10">
                                         {currentApp.id === 'tutor' && (
-                                            <div className="rounded-2xl border border-white/15 bg-white/95 p-5 text-[#0b1b3a] shadow-2xl">
-                                                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                                                    <div>
-                                                        <p className="text-[10px] font-bold tracking-[0.14em] text-[#008084]">
-                                                            LIVE MOTION PREVIEW · 3教科スキャン
+                                            <>
+                                                <img
+                                                    src={appsDeskImg}
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    loading="lazy"
+                                                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+                                                />
+                                                <div className="relative z-10 rounded-[24px] border border-[#161614]/8 bg-white/95 p-5 shadow-[0_18px_40px_-18px_rgba(22,22,20,0.16)] backdrop-blur-md">
+                                                    <div className="flex items-center justify-between border-b border-[#ece8e0] pb-3">
+                                                        <div>
+                                                            <p className="text-[10px] font-black tracking-[0.14em] text-[#f15a24]">
+                                                                3教科スキャン · 方程式(x,y)完全禁止
+                                                            </p>
+                                                            <p className="mt-0.5 text-sm font-extrabold text-[#161614]">
+                                                                算数・数学 ／ 英語 ／ 国語
+                                                            </p>
+                                                        </div>
+                                                        <span className="rounded-full bg-[#161614] px-2.5 py-1 text-[10px] font-bold text-white">
+                                                            最大3枚読取
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-full bg-[#f1eee8] p-1 text-[11px] font-bold">
+                                                        <div className="flex items-center justify-center gap-1 rounded-full bg-[#161614] py-1.5 text-white">
+                                                            <SlidersHorizontal className="h-3 w-3" />
+                                                            <span>生徒：段階ヒント</span>
+                                                        </div>
+                                                        <div className="flex items-center justify-center rounded-full py-1.5 text-[#63615b]">
+                                                            <span>保護者：即全開解説</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="mt-3.5 rounded-2xl bg-[#faf8f4] p-4 ring-1 ring-[#161614]/6">
+                                                        <p className="text-[10.5px] font-bold text-[#63615b]">
+                                                            中学受験算数 · 線分図SVG自動生成
                                                         </p>
-                                                        <p className="mt-0.5 text-sm font-bold">
-                                                            算数・数学 ／ 英語 ／ 国語
-                                                        </p>
-                                                    </div>
-                                                    <span className="rounded-full bg-[#0b1b3a] px-2.5 py-1 text-[10px] font-bold text-[#7df9f0]">
-                                                        方程式(x,y)禁止
-                                                    </span>
-                                                </div>
-
-                                                <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 text-[11px] font-bold">
-                                                    <div className="flex items-center justify-center gap-1 rounded-lg bg-[#0b1b3a] py-1.5 text-white">
-                                                        <SlidersHorizontal className="h-3 w-3 text-[#7df9f0]" />
-                                                        <span>生徒：段階ヒント</span>
-                                                    </div>
-                                                    <div className="flex items-center justify-center rounded-lg py-1.5 text-[#475569]">
-                                                        <span>保護者：即全開解説</span>
-                                                    </div>
-                                                </div>
-
-                                                {/* Animated SVG Line-Segment Diagram */}
-                                                <div className="mt-3.5 rounded-xl border border-[#00a4a8]/30 bg-[#f2fbfa] p-3.5">
-                                                    <p className="text-[10.5px] font-bold text-[#007a7e]">
-                                                        中学受験算数 · 線分図SVG自動生成
-                                                    </p>
-                                                    <svg
-                                                        viewBox="0 0 280 58"
-                                                        className="mt-2 h-auto w-full"
-                                                        role="img"
-                                                        aria-label="方程式を使わない線分図のアニメーション図解"
-                                                    >
-                                                        <text x="4" y="18" fontSize="10" fontWeight="700" fill="#0b1b3a">
-                                                            兄
-                                                        </text>
-                                                        <motion.rect
-                                                            x="24"
-                                                            y="9"
-                                                            height="12"
-                                                            rx="3"
-                                                            fill="#00a4a8"
-                                                            fillOpacity="0.25"
-                                                            stroke="#008084"
-                                                            strokeWidth="1.3"
-                                                            initial={{ width: 0 }}
-                                                            animate={{ width: 142 }}
-                                                            transition={{ duration: 0.7, ease: 'easeOut' }}
-                                                        />
-                                                        <motion.rect
-                                                            x="166"
-                                                            y="9"
-                                                            height="12"
-                                                            rx="3"
-                                                            fill="#1565c0"
-                                                            fillOpacity="0.2"
-                                                            stroke="#1565c0"
-                                                            strokeWidth="1.3"
-                                                            strokeDasharray="3 2"
-                                                            initial={{ width: 0 }}
-                                                            animate={{ width: 66 }}
-                                                            transition={{ duration: 0.55, delay: 0.35, ease: 'easeOut' }}
-                                                        />
-                                                        <text
-                                                            x="199"
-                                                            y="18"
-                                                            textAnchor="middle"
-                                                            fontSize="9"
-                                                            fontWeight="700"
-                                                            fill="#0d47a1"
+                                                        <svg
+                                                            viewBox="0 0 280 58"
+                                                            className="mt-2 h-auto w-full"
+                                                            role="img"
+                                                            aria-label="方程式を使わない線分図のアニメーション図解"
                                                         >
-                                                            差 6こ
-                                                        </text>
-                                                        <text x="4" y="44" fontSize="10" fontWeight="700" fill="#0b1b3a">
-                                                            弟
-                                                        </text>
-                                                        <motion.rect
-                                                            x="24"
-                                                            y="35"
-                                                            height="12"
-                                                            rx="3"
-                                                            fill="#00a4a8"
-                                                            fillOpacity="0.25"
-                                                            stroke="#008084"
-                                                            strokeWidth="1.3"
-                                                            initial={{ width: 0 }}
-                                                            animate={{ width: 142 }}
-                                                            transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-                                                        />
-                                                        <text
-                                                            x="95"
-                                                            y="44"
-                                                            textAnchor="middle"
-                                                            fontSize="9"
-                                                            fontWeight="700"
-                                                            fill="#007a7e"
-                                                        >
-                                                            同じ長さ（①）
-                                                        </text>
-                                                        <motion.path
-                                                            d="M240 12 L246 12 L246 44 L240 44"
-                                                            fill="none"
-                                                            stroke="#0b1b3a"
-                                                            strokeWidth="1.3"
-                                                            initial={{ pathLength: 0 }}
-                                                            animate={{ pathLength: 1 }}
-                                                            transition={{ duration: 0.5, delay: 0.5 }}
-                                                        />
-                                                        <text x="251" y="31" fontSize="9.5" fontWeight="700" fill="#0b1b3a">
-                                                            計24
-                                                        </text>
-                                                    </svg>
+                                                            <text x="4" y="18" fontSize="10" fontWeight="800" fill="#161614">
+                                                                兄
+                                                            </text>
+                                                            <motion.rect
+                                                                x="24"
+                                                                y="9"
+                                                                height="12"
+                                                                rx="4"
+                                                                fill="#4d5d3b"
+                                                                fillOpacity="0.22"
+                                                                stroke="#4d5d3b"
+                                                                strokeWidth="1.3"
+                                                                initial={{ width: 0 }}
+                                                                animate={{ width: 142 }}
+                                                                transition={{ duration: 0.7, ease: 'easeOut' }}
+                                                            />
+                                                            <motion.rect
+                                                                x="166"
+                                                                y="9"
+                                                                height="12"
+                                                                rx="4"
+                                                                fill="#f15a24"
+                                                                fillOpacity="0.2"
+                                                                stroke="#f15a24"
+                                                                strokeWidth="1.3"
+                                                                strokeDasharray="3 2"
+                                                                initial={{ width: 0 }}
+                                                                animate={{ width: 66 }}
+                                                                transition={{ duration: 0.55, delay: 0.3, ease: 'easeOut' }}
+                                                            />
+                                                            <text
+                                                                x="199"
+                                                                y="18"
+                                                                textAnchor="middle"
+                                                                fontSize="9"
+                                                                fontWeight="700"
+                                                                fill="#c24112"
+                                                            >
+                                                                差 6こ
+                                                            </text>
+                                                            <text x="4" y="44" fontSize="10" fontWeight="800" fill="#161614">
+                                                                弟
+                                                            </text>
+                                                            <motion.rect
+                                                                x="24"
+                                                                y="35"
+                                                                height="12"
+                                                                rx="4"
+                                                                fill="#4d5d3b"
+                                                                fillOpacity="0.22"
+                                                                stroke="#4d5d3b"
+                                                                strokeWidth="1.3"
+                                                                initial={{ width: 0 }}
+                                                                animate={{ width: 142 }}
+                                                                transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+                                                            />
+                                                            <text
+                                                                x="95"
+                                                                y="44"
+                                                                textAnchor="middle"
+                                                                fontSize="9"
+                                                                fontWeight="700"
+                                                                fill="#3b482d"
+                                                            >
+                                                                同じ長さ（①）
+                                                            </text>
+                                                            <motion.path
+                                                                d="M240 12 L246 12 L246 44 L240 44"
+                                                                fill="none"
+                                                                stroke="#161614"
+                                                                strokeWidth="1.3"
+                                                                initial={{ pathLength: 0 }}
+                                                                animate={{ pathLength: 1 }}
+                                                                transition={{ duration: 0.5, delay: 0.45 }}
+                                                            />
+                                                            <text x="251" y="31" fontSize="9.5" fontWeight="800" fill="#161614">
+                                                                計24
+                                                            </text>
+                                                        </svg>
+                                                    </div>
                                                 </div>
-
-                                                <div className="mt-3 flex flex-wrap gap-2 text-[10.5px] font-bold">
-                                                    <span className="rounded-lg bg-[#eef5fc] px-2.5 py-1 text-[#1565c0]">
-                                                        英語 SVOC分解
-                                                    </span>
-                                                    <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[#334155]">
-                                                        学年別既習範囲ガード
-                                                    </span>
-                                                </div>
-                                            </div>
+                                            </>
                                         )}
 
                                         {currentApp.id === 'taskal' && (
-                                            <div className="relative">
-                                                <div className="overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl">
+                                            <div>
+                                                <div className="overflow-hidden rounded-[22px] border border-[#161614]/10 bg-white shadow-lg">
                                                     <img
                                                         src={autoTensakuImg}
                                                         alt="国語記述AI添削 Taskal AI の採点画面"
@@ -652,77 +534,75 @@ export const HomePortal = () => {
                                                     />
                                                 </div>
                                                 <motion.div
-                                                    initial={{ opacity: 0, scale: 0.9, y: 12 }}
-                                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                                    transition={{ duration: 0.45, delay: 0.15 }}
-                                                    className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-md"
+                                                    initial={{ opacity: 0, y: 10 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    transition={{ duration: 0.4, delay: 0.12 }}
+                                                    className="mt-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-[#161614]/6"
                                                 >
-                                                    <div className="flex items-center gap-3">
-                                                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#00d4c8]/20 text-base font-extrabold text-[#7df9f0]">
-                                                            8/10
-                                                        </span>
-                                                        <div>
-                                                            <p className="text-xs font-bold text-white">
-                                                                約30秒で3軸採点＋満点書き直し例
-                                                            </p>
-                                                            <p className="text-[11px] text-white/70">
-                                                                内容 4/5 ・ 表現 2/3 ・ 構成 2/2
-                                                            </p>
-                                                        </div>
+                                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#161614] text-sm font-black text-white">
+                                                        8/10
+                                                    </span>
+                                                    <div>
+                                                        <p className="text-xs font-extrabold text-[#161614]">
+                                                            約30秒で3軸採点＋満点書き直し例
+                                                        </p>
+                                                        <p className="text-[11px] text-[#63615b]">
+                                                            内容 4/5 ・ 表現 2/3 ・ 構成 2/2
+                                                        </p>
                                                     </div>
                                                 </motion.div>
                                             </div>
                                         )}
 
                                         {currentApp.id === 'planner' && (
-                                            <div className="rounded-2xl border border-white/15 bg-white/95 p-5 text-[#0b1b3a] shadow-2xl">
-                                                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                                            <div className="rounded-[24px] border border-[#161614]/8 bg-white p-6 shadow-md">
+                                                <div className="flex items-center justify-between border-b border-[#ece8e0] pb-3">
                                                     <div>
-                                                        <p className="text-[10px] font-bold tracking-[0.14em] text-[#008084]">
+                                                        <p className="text-[10px] font-black tracking-[0.14em] text-[#4d5d3b]">
                                                             WEEKLY AUTO-TRIAGE
                                                         </p>
-                                                        <p className="mt-0.5 text-sm font-bold">
+                                                        <p className="mt-0.5 text-sm font-extrabold text-[#161614]">
                                                             宿題A/B/C仕分け ＆ 予備枠2コマ
                                                         </p>
                                                     </div>
-                                                    <span className="rounded-full bg-[#008084] px-2.5 py-1 text-[10px] font-bold text-white">
+                                                    <span className="rounded-full bg-[#4d5d3b] px-2.5 py-1 text-[10px] font-bold text-white">
                                                         30秒生成
                                                     </span>
                                                 </div>
 
-                                                <div className="mt-4 space-y-3 text-xs">
+                                                <div className="mt-4 space-y-3.5 text-xs">
                                                     {[
                                                         {
                                                             label: 'A 絶対死守（得点源・基礎）',
                                                             pct: '55%',
-                                                            color: 'bg-[#00a4a8]',
+                                                            color: 'bg-[#4d5d3b]',
                                                             delay: 0.1,
                                                         },
                                                         {
                                                             label: 'B 余力（応用・発展）',
                                                             pct: '30%',
-                                                            color: 'bg-[#1565c0]',
-                                                            delay: 0.25,
+                                                            color: 'bg-[#2b8ae2]',
+                                                            delay: 0.22,
                                                         },
                                                         {
                                                             label: 'C 今週は封印（睡眠死守）',
                                                             pct: '15%',
-                                                            color: 'bg-slate-400',
-                                                            delay: 0.4,
+                                                            color: 'bg-[#b7b3a9]',
+                                                            delay: 0.34,
                                                         },
                                                     ].map((bar) => (
                                                         <div key={bar.label}>
-                                                            <div className="flex justify-between font-bold text-[#1e293b]">
+                                                            <div className="flex justify-between font-bold text-[#161614]">
                                                                 <span>{bar.label}</span>
                                                                 <span>{bar.pct}</span>
                                                             </div>
-                                                            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+                                                            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#f1eee8]">
                                                                 <motion.div
                                                                     className={`h-full rounded-full ${bar.color}`}
                                                                     initial={{ width: 0 }}
                                                                     animate={{ width: bar.pct }}
                                                                     transition={{
-                                                                        duration: 0.7,
+                                                                        duration: 0.65,
                                                                         delay: bar.delay,
                                                                         ease: [0.22, 1, 0.36, 1],
                                                                     }}
@@ -732,60 +612,54 @@ export const HomePortal = () => {
                                                     ))}
                                                 </div>
 
-                                                <div className="mt-5 flex items-center justify-between rounded-xl border border-[#00a4a8]/35 bg-[#eaf8f7] px-3.5 py-2.5 text-xs font-bold text-[#007a7e]">
-                                                    <span className="flex items-center gap-1.5">
-                                                        <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                                                        今日崩れた！→ 残り日程へ1タップ再配分
-                                                    </span>
+                                                <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#faf8f4] px-3.5 py-2.5 text-xs font-bold text-[#161614] ring-1 ring-[#161614]/8">
+                                                    <RefreshCw className="h-3.5 w-3.5 text-[#f15a24]" aria-hidden="true" />
+                                                    <span>今日崩れた！→ 残り日程へ1タップ再配分</span>
                                                 </div>
                                             </div>
                                         )}
                                     </div>
 
-                                    {/* Right: Concise Value & Action */}
-                                    <div className="flex flex-col justify-between p-7 sm:p-10">
+                                    {/* Right: Clean Editorial Details & Single Pill CTA */}
+                                    <div className="flex flex-col justify-between p-7 sm:p-11">
                                         <div>
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <span className="rounded-full bg-[#eaf8f7] px-3 py-1 text-[11px] font-bold text-[#007a7e]">
+                                                <span className="rounded-full bg-[#f1eee8] px-3 py-1 text-[11px] font-bold text-[#161614]">
                                                     {currentApp.shortTag}
                                                 </span>
-                                                <span className="rounded-full bg-[#0b1b3a] px-3 py-1 text-[11px] font-bold text-[#7df9f0]">
+                                                <span className="rounded-full bg-[#161614] px-3 py-1 text-[11px] font-bold text-white">
                                                     {currentApp.priceTag}
                                                 </span>
                                             </div>
 
-                                            <h3 className="p-serif mt-4 text-2xl font-bold leading-snug text-[#0b1b3a] sm:text-[26px]">
+                                            <h3 className="e-display mt-5 text-[23px] leading-[1.24] text-[#161614] sm:text-[26px]">
                                                 <span className="inline-block">{currentApp.headlineLead}</span>
                                                 <span className="inline-block">{currentApp.headlineTail}</span>
                                             </h3>
 
-                                            <p className="mt-4 text-[15px] leading-[1.85] text-[#374151]">
+                                            <p className="mt-4 text-[15px] leading-[1.8] text-[#63615b]">
                                                 {currentApp.summary}
                                             </p>
 
-                                            <div className="mt-6 flex flex-wrap gap-2">
+                                            <ul className="mt-6 flex flex-wrap gap-2">
                                                 {currentApp.chips.map((chip) => (
-                                                    <span
+                                                    <li
                                                         key={chip}
-                                                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#0b1b3a]/10 bg-white px-3.5 py-2 text-xs font-bold text-[#0b1b3a] shadow-sm"
+                                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#faf8f4] px-3.5 py-1.5 text-xs font-bold text-[#161614] ring-1 ring-[#161614]/8"
                                                     >
-                                                        <CheckCircle2
-                                                            className="h-3.5 w-3.5 text-[#00a4a8]"
-                                                            aria-hidden="true"
-                                                        />
+                                                        <Check className="h-3.5 w-3.5 text-[#f15a24]" aria-hidden="true" />
                                                         <span>{chip}</span>
-                                                    </span>
+                                                    </li>
                                                 ))}
-                                            </div>
+                                            </ul>
                                         </div>
 
-                                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                                        <div className="mt-8">
                                             <a
                                                 href={currentApp.ctaUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                data-magnetic
-                                                className="p-btn-primary w-full sm:w-auto"
+                                                className="e-btn-orange w-full sm:w-auto"
                                                 onClick={() =>
                                                     trackParentCta(currentApp.gaId, currentApp.ctaUrl)
                                                 }
@@ -799,8 +673,8 @@ export const HomePortal = () => {
                             </AnimatePresence>
                         </div>
 
-                        {/* Quick 1-Tap Direct Launch Dock for All 3 Apps + Upcoming */}
-                        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {/* 4 Clean Direct-Launch Mini Cards */}
+                        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             {[
                                 {
                                     title: 'EduShift AIチューター',
@@ -829,36 +703,36 @@ export const HomePortal = () => {
                                     href={url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-center justify-between gap-3 rounded-2xl border border-[#0b1b3a]/10 bg-[#f8fafc] px-4 py-3.5 transition hover:border-[#00a4a8]/50 hover:bg-white hover:shadow-md"
+                                    className="group flex items-center justify-between gap-3 rounded-2xl border border-[#161614]/8 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-[#161614]/20 hover:shadow-sm"
                                     onClick={() => trackParentCta(ga, url)}
                                 >
                                     <div className="flex items-center gap-3">
-                                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#008084] shadow-sm">
+                                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f1eee8] text-[#161614]">
                                             <Icon className="h-4 w-4" aria-hidden="true" />
                                         </span>
                                         <div>
-                                            <p className="text-xs font-bold text-[#0b1b3a]">{title}</p>
-                                            <p className="text-[11px] text-[#64748b]">{sub}</p>
+                                            <p className="text-xs font-extrabold text-[#161614]">{title}</p>
+                                            <p className="text-[11px] text-[#63615b]">{sub}</p>
                                         </div>
                                     </div>
                                     <ArrowUpRight
-                                        className="h-4 w-4 shrink-0 text-[#94a3b8] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#008084]"
+                                        className="h-4 w-4 shrink-0 text-[#9a9790] transition group-hover:text-[#f15a24]"
                                         aria-hidden="true"
                                     />
                                 </a>
                             ))}
 
-                            <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[#0b1b3a]/15 bg-white px-4 py-3.5">
+                            <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[#161614]/15 bg-[#faf8f4] px-4 py-3.5">
                                 <div className="flex items-center gap-3">
-                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f1f5f9] text-[#475569]">
+                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#ece8e0] text-[#63615b]">
                                         <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
                                     </span>
                                     <div>
-                                        <p className="text-xs font-bold text-[#0b1b3a]">ことば・熟語 10問AI</p>
-                                        <p className="text-[11px] text-[#64748b]">一部教室で運用中</p>
+                                        <p className="text-xs font-extrabold text-[#161614]">ことば・熟語 10問AI</p>
+                                        <p className="text-[11px] text-[#63615b]">一部教室で先行運用中</p>
                                     </div>
                                 </div>
-                                <span className="rounded-full bg-[#0b1b3a]/5 px-2.5 py-0.5 text-[10px] font-bold text-[#0b1b3a]">
+                                <span className="rounded-full bg-[#ece8e0] px-2.5 py-0.5 text-[10px] font-bold text-[#63615b]">
                                     順次公開
                                 </span>
                             </div>
@@ -867,347 +741,310 @@ export const HomePortal = () => {
                 </section>
 
                 {/* =========================================================
-                    PILLAR 02 — AIの活用講座（保護者・講師向け）(#courses)
+                    4. CATEGORY 02 — AIの活用講座（保護者・講師向け）(#courses)
+                       Mechanical Split-Flap Counter + Pure Charcoal Editorial Stage
                    ========================================================= */}
-                <section
-                    id="courses"
-                    className="relative overflow-hidden bg-[#060f24] py-20 text-white sm:py-28 scroll-mt-20"
-                >
-                    <div
-                        className="pointer-events-none absolute inset-0 opacity-45"
-                        style={{
-                            background:
-                                'radial-gradient(circle at 12% 20%, rgba(0, 212, 200, 0.22), transparent 44%), radial-gradient(circle at 88% 78%, rgba(46, 168, 255, 0.22), transparent 48%)',
-                        }}
-                        aria-hidden="true"
-                    />
-                    <div className="k-hero-grid opacity-60" aria-hidden="true" />
-
-                    <div className="s-container relative z-10">
+                <section id="courses" className="py-16 sm:py-24 scroll-mt-24">
+                    <div className="s-container">
+                        {/* Tactile Split-Flap Proof Moment (heyato.ai homage) */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.6 }}
-                            className="max-w-3xl"
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.65 }}
+                            className="mx-auto max-w-3xl text-center"
                         >
-                            <p className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-[#7df9f0]">
-                                <span className="h-[2px] w-7 bg-[#00d4c8]" aria-hidden="true" />
-                                <span>02 · AI LECTURES · 保護者・講師向け</span>
+                            <p className="text-xs font-black tracking-[0.14em] text-[#f15a24]">
+                                02 · AI LECTURES · 保護者・講師向け
                             </p>
-                            <h2 className="p-serif mt-3 text-[28px] font-bold leading-snug text-white sm:text-[40px]">
-                                AIの活用講座（保護者・講師向け）
+                            <h2 className="e-display mt-2 text-[32px] leading-[1.12] text-[#161614] sm:text-[46px]">
+                                AIの活用講座
                             </h2>
-                            <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                                丸写しにさせない「答えを先に見せないヒント設計」と「逆算復習の型」を、オンライン60分で直接レクチャー。
+                            <p className="mt-3 text-[15px] text-[#63615b]">
+                                答えを丸写しさせない「AI学習の型」を、オンライン60分で直接実践。
+                            </p>
+
+                            {/* Split-Flap Mechanical Stat Tiles */}
+                            <dl className="mt-9 inline-flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+                                <div className="text-center">
+                                    <dd className="flex items-baseline justify-center gap-1.5">
+                                        <span className="e-flap-tile">
+                                            <CountUp value={12} />
+                                        </span>
+                                        <span className="text-sm font-extrabold text-[#161614]">回</span>
+                                    </dd>
+                                    <dt className="mt-2 text-xs font-semibold text-[#63615b]">ストアカ開催</dt>
+                                </div>
+                                <div className="text-center">
+                                    <dd className="flex items-baseline justify-center gap-1.5">
+                                        <span className="e-flap-tile">
+                                            <CountUp value={13} />
+                                        </span>
+                                        <span className="text-sm font-extrabold text-[#161614]">名</span>
+                                    </dd>
+                                    <dt className="mt-2 text-xs font-semibold text-[#63615b]">累計受講</dt>
+                                </div>
+                                <div className="text-center">
+                                    <dd className="flex items-baseline justify-center gap-1.5">
+                                        <span className="e-flap-tile text-[#ffb84d]">5.0</span>
+                                    </dd>
+                                    <dt className="mt-2 text-xs font-semibold text-[#63615b]">
+                                        レビュー評価（★5.0）
+                                    </dt>
+                                </div>
+                            </dl>
+                            <p className="mt-3 text-[11px] text-[#8a877f]">
+                                ストアカ公式実績（{STREET_ACADEMY_STATS.asOf}）
                             </p>
                         </motion.div>
 
-                        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[0.88fr_1.12fr]">
-                            {/* Left: Animated Kinetic Track Record & Real Reviews */}
-                            <motion.div
-                                initial={{ opacity: 0, x: -16 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.6 }}
-                                className="flex flex-col justify-between rounded-[28px] border border-white/14 bg-white/[0.06] p-7 backdrop-blur-md sm:p-8"
-                            >
-                                <div>
-                                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#7df9f0]/30 bg-white/10 px-3 py-1 text-[11px] font-bold text-[#7df9f0]">
-                                        <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                        <span>ストアカ公式実績（{STREET_ACADEMY_STATS.asOf}）</span>
+                        {/* Pure Charcoal Editorial Split Card (Single CTA -> STREET_ACADEMY_LECTURE_URL) */}
+                        <motion.article
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.7 }}
+                            className="mt-10 overflow-hidden rounded-[36px] bg-[#141413] text-white shadow-[0_30px_70px_-30px_rgba(20,20,18,0.45)]"
+                        >
+                            <div className="grid items-stretch lg:grid-cols-[0.95fr_1.05fr]">
+                                {/* Left: Warm Authentic Editorial Photo + Verified Reviews */}
+                                <div className="flex flex-col justify-between p-6 sm:p-9">
+                                    <div className="overflow-hidden rounded-[24px]">
+                                        <img
+                                            src={lectureHomeImg}
+                                            alt="親子でノートパソコンを見ながら学習する様子"
+                                            loading="lazy"
+                                            className="aspect-[4/3] w-full object-cover"
+                                        />
                                     </div>
 
-                                    <p className="p-serif mt-4 text-base font-bold text-white sm:text-lg">
-                                        {STREET_ACADEMY_STATS.pageTitle}
-                                    </p>
-                                    <p className="mt-1 text-xs leading-6 text-white/65">
-                                        講師：{STREET_ACADEMY_STATS.instructorName}（
-                                        {STREET_ACADEMY_STATS.authoritySummary}）
-                                    </p>
-
-                                    <dl className="mt-5 grid grid-cols-3 gap-3">
-                                        <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-white/65">開催</dt>
-                                            <dd className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
-                                                <CountUp value={12} />
-                                                <span className="ml-0.5 text-xs font-bold">回</span>
-                                            </dd>
-                                        </div>
-                                        <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-white/65">受講</dt>
-                                            <dd className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
-                                                <CountUp value={13} />
-                                                <span className="ml-0.5 text-xs font-bold">名</span>
-                                            </dd>
-                                        </div>
-                                        <div className="rounded-2xl border border-amber-300/35 bg-amber-400/15 p-3.5 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-amber-100">評価</dt>
-                                            <dd className="mt-1 text-2xl font-extrabold text-amber-300 sm:text-3xl">
-                                                {STREET_ACADEMY_STATS.rating}
-                                            </dd>
-                                        </div>
-                                    </dl>
-                                </div>
-
-                                <div className="mt-6 space-y-3 border-t border-white/12 pt-5">
-                                    {STREET_ACADEMY_REVIEWS.map((review) => (
-                                        <blockquote
-                                            key={review.quote}
-                                            className="rounded-2xl border border-white/12 bg-white/[0.06] p-4"
-                                        >
-                                            <div className="flex items-start gap-2.5">
-                                                <Quote
-                                                    className="mt-0.5 h-4 w-4 shrink-0 text-[#7df9f0]"
-                                                    aria-hidden="true"
-                                                />
-                                                <div>
-                                                    <p className="text-[13px] font-semibold leading-relaxed text-white">
-                                                        「{review.quote}」
-                                                    </p>
-                                                    <footer className="mt-1 flex items-center gap-2 text-[11px] text-white/65">
-                                                        <span className="font-bold text-amber-300" aria-label="5点満点中5点">
-                                                            ★★★★★
-                                                        </span>
-                                                        <span>{review.meta}</span>
-                                                    </footer>
-                                                </div>
-                                            </div>
-                                        </blockquote>
-                                    ))}
-                                </div>
-                            </motion.div>
-
-                            {/* Right: Single Focused CTA Card (Main CTA unified to STREET_ACADEMY_LECTURE_URL) */}
-                            <motion.article
-                                initial={{ opacity: 0, x: 16 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.6 }}
-                                className="flex flex-col justify-between rounded-[28px] border border-white/20 bg-white p-7 text-[#0b1b3a] shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-9"
-                            >
-                                <div>
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="rounded-full bg-[#0b1b3a] px-3 py-1 text-[11px] font-bold text-white">
-                                            {STREET_ACADEMY_PRIMARY_LECTURE.categoryBadge}
-                                        </span>
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf8f7] px-3 py-1 text-[11px] font-bold text-[#007a7e]">
-                                            <Video className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                            {STREET_ACADEMY_PRIMARY_LECTURE.formatBadge}
-                                        </span>
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200">
-                                            <Star
-                                                className="h-3 w-3 fill-amber-500 text-amber-500"
-                                                aria-hidden="true"
-                                            />
-                                            {STREET_ACADEMY_PRIMARY_LECTURE.highlightBadge}
-                                        </span>
-                                    </div>
-
-                                    <h3 className="p-serif mt-4 text-2xl font-bold leading-snug text-[#0b1b3a] sm:text-[26px]">
-                                        <span className="inline-block">
-                                            {STREET_ACADEMY_PRIMARY_LECTURE.headlineLead}
-                                        </span>
-                                        <span className="inline-block">
-                                            {STREET_ACADEMY_PRIMARY_LECTURE.headlineTail}
-                                        </span>
-                                    </h3>
-
-                                    <p className="mt-2 inline-block rounded-lg bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#475569] ring-1 ring-[#0b1b3a]/10">
-                                        ストアカ掲載講座名：{STREET_ACADEMY_PRIMARY_LECTURE.officialTitle}
-                                    </p>
-
-                                    <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-[#1e293b]">
-                                        {STREET_ACADEMY_PRIMARY_LECTURE.points.map((point) => (
-                                            <li key={point} className="flex items-start gap-2.5">
-                                                <CheckCircle2
-                                                    className="mt-0.5 h-4 w-4 shrink-0 text-[#00a4a8]"
-                                                    aria-hidden="true"
-                                                />
-                                                <span>{point}</span>
-                                            </li>
+                                    <div className="mt-6 space-y-3">
+                                        {STREET_ACADEMY_REVIEWS.map((review) => (
+                                            <blockquote
+                                                key={review.quote}
+                                                className="rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5"
+                                            >
+                                                <p className="text-[13px] font-semibold leading-relaxed text-white/95">
+                                                    「{review.quote}」
+                                                </p>
+                                                <footer className="mt-1.5 flex items-center gap-2 text-[11px] text-white/55">
+                                                    <span className="font-bold text-[#ffb84d]" aria-label="5点満点中5点">
+                                                        ★★★★★
+                                                    </span>
+                                                    <span>{review.meta}</span>
+                                                </footer>
+                                            </blockquote>
                                         ))}
-                                    </ul>
+                                    </div>
                                 </div>
 
-                                <div className="mt-7">
-                                    <a
-                                        href={STREET_ACADEMY_LECTURE_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        data-magnetic
-                                        className="p-btn-navy w-full !text-[15px] sm:w-auto sm:!px-8"
-                                        onClick={() =>
-                                            trackStreetAcademyCta(
-                                                STREET_ACADEMY_PRIMARY_LECTURE.gaId,
-                                                STREET_ACADEMY_LECTURE_URL,
-                                            )
-                                        }
-                                    >
-                                        <span>{STREET_ACADEMY_PRIMARY_LECTURE.ctaLabel}</span>
-                                        <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                    </a>
-                                    <p className="mt-3 text-[11.5px] leading-6 text-[#64748b]">
-                                        ※ レビュー一覧は
+                                {/* Right: Focused Single-CTA Offer */}
+                                <div className="flex flex-col justify-between border-t border-white/10 p-7 sm:p-11 lg:border-l lg:border-t-0">
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-3 py-1 text-[11px] font-bold text-white">
+                                                <Video className="h-3 w-3" aria-hidden="true" />
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.formatBadge}
+                                            </span>
+                                            <span className="rounded-full bg-[#f15a24]/20 px-3 py-1 text-[11px] font-bold text-[#ff9369]">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.highlightBadge}
+                                            </span>
+                                        </div>
+
+                                        <h3 className="e-display mt-5 text-[26px] leading-[1.2] text-white sm:text-[32px]">
+                                            <span className="inline-block">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.headlineLead}
+                                            </span>
+                                            <span className="inline-block">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.headlineTail}
+                                            </span>
+                                        </h3>
+
+                                        <p className="mt-3 text-xs font-medium text-white/60">
+                                            ストアカ掲載講座名：{STREET_ACADEMY_PRIMARY_LECTURE.officialTitle}
+                                        </p>
+
+                                        <ul className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm leading-relaxed text-white/85">
+                                            {STREET_ACADEMY_PRIMARY_LECTURE.points.map((point) => (
+                                                <li key={point} className="flex items-start gap-2.5">
+                                                    <Check
+                                                        className="mt-1 h-4 w-4 shrink-0 text-[#f15a24]"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="mt-8">
                                         <a
-                                            href={STREET_ACADEMY_TEACHER_URL}
+                                            href={STREET_ACADEMY_LECTURE_URL}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="mx-1 font-semibold text-[#334155] underline decoration-[#94a3b8] underline-offset-4 hover:text-[#0b1b3a]"
+                                            className="e-btn-orange w-full sm:w-auto sm:!px-8"
                                             onClick={() =>
                                                 trackStreetAcademyCta(
-                                                    'staca_lecture_supplement_teacher_profile',
-                                                    STREET_ACADEMY_TEACHER_URL,
+                                                    STREET_ACADEMY_PRIMARY_LECTURE.gaId,
+                                                    STREET_ACADEMY_LECTURE_URL,
                                                 )
                                             }
                                         >
-                                            ストアカ講師ページ
+                                            <span>{STREET_ACADEMY_PRIMARY_LECTURE.ctaLabel}</span>
+                                            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                                         </a>
-                                        、家庭専用ツール自作の応用編は
-                                        <a
-                                            href={STREET_ACADEMY_CODEX_SUPPLEMENT.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="mx-1 font-semibold text-[#334155] underline decoration-[#94a3b8] underline-offset-4 hover:text-[#0b1b3a]"
-                                            onClick={() =>
-                                                trackStreetAcademyCta(
-                                                    STREET_ACADEMY_CODEX_SUPPLEMENT.gaId,
-                                                    STREET_ACADEMY_CODEX_SUPPLEMENT.url,
-                                                )
-                                            }
-                                        >
-                                            Codex活用講座（60分・¥3,000）
-                                        </a>
-                                        、塾講師向け個別研修は
-                                        <Link
-                                            to="/service/consulting"
-                                            className="mx-1 font-semibold text-[#334155] underline decoration-[#94a3b8] underline-offset-4 hover:text-[#0b1b3a]"
-                                            onClick={() =>
-                                                trackJukuCta('courses_educator_consulting', '/service/consulting')
-                                            }
-                                        >
-                                            スポットAI相談
-                                        </Link>
-                                        へ。
-                                    </p>
+
+                                        <p className="mt-4 text-[11.5px] leading-6 text-white/50">
+                                            ※ レビュー一覧は
+                                            <a
+                                                href={STREET_ACADEMY_TEACHER_URL}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="mx-1 text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white"
+                                                onClick={() =>
+                                                    trackStreetAcademyCta(
+                                                        'staca_lecture_supplement_teacher_profile',
+                                                        STREET_ACADEMY_TEACHER_URL,
+                                                    )
+                                                }
+                                            >
+                                                ストアカ講師ページ
+                                            </a>
+                                            、家庭専用ツール自作の応用編は
+                                            <a
+                                                href={STREET_ACADEMY_CODEX_SUPPLEMENT.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="mx-1 text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white"
+                                                onClick={() =>
+                                                    trackStreetAcademyCta(
+                                                        STREET_ACADEMY_CODEX_SUPPLEMENT.gaId,
+                                                        STREET_ACADEMY_CODEX_SUPPLEMENT.url,
+                                                    )
+                                                }
+                                            >
+                                                Codex活用講座（60分・¥3,000）
+                                            </a>
+                                            、講師向け個別研修は
+                                            <Link
+                                                to="/service/consulting"
+                                                className="mx-1 text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white"
+                                                onClick={() =>
+                                                    trackJukuCta('courses_educator_consulting', '/service/consulting')
+                                                }
+                                            >
+                                                スポットAI相談
+                                            </Link>
+                                            へ。
+                                        </p>
+                                    </div>
                                 </div>
-                            </motion.article>
-                        </div>
+                            </div>
+                        </motion.article>
                     </div>
                 </section>
 
                 {/* =========================================================
-                    PILLAR 03 — 学習塾支援 (#juku) — Asymmetric Motion Bento Grid
+                    5. CATEGORY 03 — 学習塾支援 (#juku)
                    ========================================================= */}
-                <section id="juku" className="bg-[#f6f9fc] py-20 sm:py-28 scroll-mt-20">
+                <section id="juku" className="py-16 sm:py-24 scroll-mt-24">
                     <div className="s-container">
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.25 }}
-                                transition={{ duration: 0.6 }}
-                                className="max-w-2xl"
-                            >
-                                <p className="p-eyebrow">03 · FOR JUKU &amp; EDUCATORS</p>
-                                <h2 className="p-h2">学習塾支援</h2>
-                                <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
-                                    個人塾・小規模塾の集客と指導負担を、現実的なコストで一新します。
+                            <div>
+                                <p className="text-xs font-black tracking-[0.14em] text-[#f15a24]">
+                                    03 · FOR JUKU &amp; EDUCATORS
                                 </p>
-                            </motion.div>
+                                <h2 className="e-display mt-2 text-[32px] leading-[1.12] text-[#161614] sm:text-[46px]">
+                                    学習塾支援
+                                </h2>
+                                <p className="mt-2.5 text-[15px] text-[#63615b]">
+                                    個人塾・小規模塾の集客と指導負担を、現実的なコストで一新。
+                                </p>
+                            </div>
 
                             <Link
                                 to="/for-juku"
-                                className="inline-flex items-center gap-2 text-sm font-bold text-[#0b1b3a] underline-offset-4 transition hover:text-[#008084] hover:underline"
+                                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#161614] underline decoration-[#161614]/30 underline-offset-4 transition hover:decoration-[#f15a24]"
                                 onClick={() => trackJukuCta('juku_section_all_link', '/for-juku')}
                             >
                                 <span>学習塾向けメニュー一覧へ</span>
-                                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
                         </div>
 
                         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-                            {/* Bento Card A (Large Video-Backed): HP Production */}
+                            {/* Photo-Led Editorial Card 1: HP Production */}
                             <motion.article
-                                initial={{ opacity: 0, y: 24 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.6 }}
-                                className="k-bento-card relative flex min-h-[340px] flex-col justify-between rounded-[28px] border border-[#0b1b3a]/12 bg-[#0b1b3a] p-7 text-white sm:p-9 lg:col-span-7"
+                                className="e-card flex flex-col justify-between lg:col-span-7"
                             >
-                                <video
-                                    src="/videos/edushift-ai-classroom.mp4"
-                                    autoPlay
-                                    muted
-                                    loop
-                                    playsInline
-                                    preload="metadata"
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
-                                />
-                                <div
-                                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(7,18,41,0.92)_0%,rgba(11,27,58,0.72)_58%,rgba(0,128,132,0.52)_100%)]"
-                                    aria-hidden="true"
-                                />
-
-                                <div className="relative z-10">
-                                    <span className="inline-block rounded-full border border-[#7df9f0]/35 bg-white/10 px-3 py-1 text-[11px] font-bold text-[#7df9f0]">
-                                        学習塾特化HP制作・保守
-                                    </span>
-                                    <h3 className="p-serif mt-4 text-2xl font-bold leading-snug text-white sm:text-[28px]">
-                                        初期 ¥19,800〜・保守月額 ¥980〜。
-                                        <br />
-                                        選ばれるモダン塾HPへ。
-                                    </h3>
-                                    <p className="mt-3 max-w-lg text-sm leading-7 text-white/80">
-                                        契約縛りなし・更新代行＆自動監視込み。自社塾リニューアルではAI経由流入約5.7倍・問い合わせ約2.8倍を実測。
-                                    </p>
+                                <div className="aspect-[16/9] overflow-hidden bg-[#ece8e0]">
+                                    <img
+                                        src={classroomImg}
+                                        alt="明るい自然光が入るモダンな学習塾の教室"
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+                                    />
                                 </div>
-
-                                <div className="relative z-10 mt-7 flex flex-wrap items-center gap-3">
-                                    <Link
-                                        to="/service/hp-production"
-                                        className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold text-[#0b1b3a] shadow-lg transition hover:bg-[#eaf8f7]"
-                                        onClick={() =>
-                                            trackJukuCta('bento_hp_production', '/service/hp-production')
-                                        }
-                                    >
-                                        <span>HP制作の詳細を見る</span>
-                                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                    </Link>
-                                    <Link
-                                        to="/works/ys-kokugo"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-3 text-xs font-semibold text-white transition hover:bg-white/20"
-                                    >
-                                        <span>実測事例を見る</span>
-                                    </Link>
+                                <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">
+                                    <div>
+                                        <span className="inline-block rounded-full bg-[#f1eee8] px-3 py-1 text-[11px] font-bold text-[#161614]">
+                                            学習塾特化HP制作・保守
+                                        </span>
+                                        <h3 className="e-display mt-3.5 text-[24px] leading-[1.2] text-[#161614] sm:text-[28px]">
+                                            初期 ¥19,800〜・月額 ¥980〜。
+                                        </h3>
+                                        <p className="mt-2.5 text-sm leading-7 text-[#63615b]">
+                                            契約縛りなし・更新代行＆自動監視込み。自社塾リニューアルではAI経由流入約5.7倍・問い合わせ約2.8倍を実測。
+                                        </p>
+                                    </div>
+                                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                                        <Link
+                                            to="/service/hp-production"
+                                            className="e-btn-dark !py-3 !text-xs"
+                                            onClick={() =>
+                                                trackJukuCta('bento_hp_production', '/service/hp-production')
+                                            }
+                                        >
+                                            <span>HP制作の詳細を見る</span>
+                                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </Link>
+                                        <Link
+                                            to="/works/ys-kokugo"
+                                            className="text-xs font-bold text-[#63615b] underline underline-offset-4 hover:text-[#161614]"
+                                        >
+                                            実測事例を見る
+                                        </Link>
+                                    </div>
                                 </div>
                             </motion.article>
 
-                            {/* Right Column Stack: Bento Card B + C */}
+                            {/* Right Stack: Card 2 + Card 3 */}
                             <div className="grid gap-6 lg:col-span-5">
-                                {/* Bento Card B: Zero-Cost AI Partner */}
                                 <motion.article
-                                    initial={{ opacity: 0, y: 24 }}
+                                    initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.2 }}
                                     transition={{ duration: 0.6, delay: 0.08 }}
-                                    className="k-bento-card flex flex-col justify-between rounded-[28px] border border-[#00a4a8]/30 bg-white p-7 shadow-sm"
+                                    className="e-card flex flex-col justify-between !bg-[#f1eee8] p-7 sm:p-8"
                                 >
                                     <div>
-                                        <span className="inline-block rounded-full bg-[#eaf8f7] px-3 py-1 text-[11px] font-bold text-[#007a7e]">
+                                        <span className="inline-block rounded-full bg-[#161614] px-3 py-1 text-[11px] font-bold text-white">
                                             初期・固定費 ¥0 ／ 設定0分
                                         </span>
-                                        <h3 className="p-serif mt-3.5 text-xl font-bold text-[#0b1b3a]">
+                                        <h3 className="e-display mt-4 text-[22px] leading-snug text-[#161614]">
                                             家庭学習AIパートナー制度
                                         </h3>
-                                        <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                                        <p className="mt-2.5 text-sm leading-7 text-[#63615b]">
                                             専用URLを配るだけで、テスト前・自習室の3教科質問パンクと記述添削を負担ゼロで導入。
                                         </p>
                                     </div>
                                     <Link
                                         to="/for-juku#ai-partner"
-                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#007a7e] transition hover:text-[#0b1b3a]"
+                                        className="mt-6 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#161614] hover:text-[#f15a24]"
                                         onClick={() =>
                                             trackJukuCta('bento_ai_partner', '/for-juku#ai-partner')
                                         }
@@ -1217,46 +1054,33 @@ export const HomePortal = () => {
                                     </Link>
                                 </motion.article>
 
-                                {/* Bento Card C: DX / SNS Video / Consulting */}
                                 <motion.article
-                                    initial={{ opacity: 0, y: 24 }}
+                                    initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.2 }}
                                     transition={{ duration: 0.6, delay: 0.16 }}
-                                    className="k-bento-card flex flex-col justify-between rounded-[28px] border border-[#0b1b3a]/12 bg-white p-7 shadow-sm"
+                                    className="e-card flex flex-col justify-between p-7 sm:p-8"
                                 >
                                     <div>
-                                        <span className="inline-block rounded-full bg-[#eef5fc] px-3 py-1 text-[11px] font-bold text-[#0d47a1]">
+                                        <span className="inline-block rounded-full bg-[#f1eee8] px-3 py-1 text-[11px] font-bold text-[#161614]">
                                             塾DX・動画・経営相談
                                         </span>
-                                        <h3 className="p-serif mt-3.5 text-xl font-bold text-[#0b1b3a]">
-                                            専用アプリ開発・SNS動画・AI相談
+                                        <h3 className="e-display mt-4 text-[22px] leading-snug text-[#161614]">
+                                            専用アプリ・SNS動画・AI相談
                                         </h3>
-                                        <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                                        <p className="mt-2.5 text-sm leading-7 text-[#63615b]">
                                             時間割自動生成・売上台帳・縦型リール制作・スポット相談（¥9,800〜）まで一貫対応。
                                         </p>
                                     </div>
-                                    <div className="mt-5 flex flex-wrap gap-4 text-xs font-bold">
-                                        <Link
-                                            to="/service/dx-development"
-                                            className="inline-flex items-center gap-1 text-[#0d47a1] hover:underline"
-                                        >
-                                            <span>塾DX</span>
-                                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                    <div className="mt-6 flex flex-wrap gap-4 text-xs font-extrabold text-[#161614]">
+                                        <Link to="/service/dx-development" className="hover:text-[#f15a24]">
+                                            塾DX →
                                         </Link>
-                                        <Link
-                                            to="/service/sns-video"
-                                            className="inline-flex items-center gap-1 text-[#0d47a1] hover:underline"
-                                        >
-                                            <span>SNS動画</span>
-                                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                        <Link to="/service/sns-video" className="hover:text-[#f15a24]">
+                                            SNS動画 →
                                         </Link>
-                                        <Link
-                                            to="/service/consulting"
-                                            className="inline-flex items-center gap-1 text-[#0d47a1] hover:underline"
-                                        >
-                                            <span>スポット相談</span>
-                                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                        <Link to="/service/consulting" className="hover:text-[#f15a24]">
+                                            スポット相談 →
                                         </Link>
                                     </div>
                                 </motion.article>
@@ -1266,115 +1090,86 @@ export const HomePortal = () => {
                 </section>
 
                 {/* =========================================================
-                    FOUNDER & COMPACT FAQ (#about-edushift / #faq)
+                    6. THE FOUNDER & MINIMAL HAIRLINE FAQ (#about-edushift / #faq)
                    ========================================================= */}
-                <section id="about-edushift" className="bg-white py-20 sm:py-24 scroll-mt-20">
+                <section id="about-edushift" className="py-16 sm:py-24 scroll-mt-24">
                     <div className="s-container">
-                        <div className="grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-                            {/* Founder Card */}
-                            <div className="rounded-3xl border border-[#0b1b3a]/12 bg-[#f8fafc] p-7 sm:p-9">
-                                <p className="p-eyebrow">DEVELOPER &amp; OPERATOR</p>
-                                <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-start">
+                        <div className="mx-auto max-w-4xl">
+                            <div className="rounded-[32px] border border-[#161614]/8 bg-white p-7 sm:p-11">
+                                <div className="grid items-center gap-8 md:grid-cols-[200px_1fr]">
                                     <img
                                         src={founderImg}
                                         alt="EduShift 代表 吉井勝彦"
                                         loading="lazy"
-                                        className="h-20 w-20 shrink-0 rounded-2xl border border-[#0b1b3a]/12 object-cover"
+                                        className="aspect-square w-36 rounded-[24px] object-cover md:w-full"
                                     />
                                     <div>
-                                        <p className="text-xs font-bold tracking-[0.06em] text-[#008084]">
+                                        <p className="text-[11px] font-black tracking-[0.14em] text-[#f15a24]">
+                                            THE FOUNDER
+                                        </p>
+                                        <h2 className="e-display mt-1.5 text-[26px] text-[#161614] sm:text-[32px]">
+                                            吉井 勝彦
+                                        </h2>
+                                        <p className="mt-1 text-xs font-bold text-[#63615b]">
                                             EduShift 代表 ／ 元高校教員・プロ受験国語講師
                                         </p>
-                                        <h2 className="p-serif mt-1 text-2xl font-bold text-[#0b1b3a]">吉井 勝彦</h2>
-                                        <p className="mt-2.5 text-sm leading-[1.85] text-[#374151]">
-                                            大手進学塾で20年以上教室長・管理職を歴任し、独立後の中学受験オンライン指導は100名超。現場の指導設計・記述採点基準・学習計画基準をそのままAIアプリと講座・塾支援へ落とし込んでいます。
+                                        <p className="mt-4 text-sm leading-[1.85] text-[#4a4843]">
+                                            大手進学塾で20年以上教室長・管理職を歴任し、独立後の中学受験オンライン指導は100名超。現場の指導設計・記述採点基準・学習計画基準を、そのままAIアプリと講座・塾支援へ落とし込んでいます。
                                         </p>
-                                    </div>
-                                </div>
 
-                                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                                    <div className="flex items-center gap-2.5 rounded-xl bg-white p-3.5 text-xs font-semibold text-[#0b1b3a] ring-1 ring-[#0b1b3a]/8">
-                                        <ShieldCheck className="h-4 w-4 shrink-0 text-[#00a4a8]" aria-hidden="true" />
-                                        <span>現役指導者による自社開発</span>
-                                    </div>
-                                    <div className="flex items-center gap-2.5 rounded-xl bg-white p-3.5 text-xs font-semibold text-[#0b1b3a] ring-1 ring-[#0b1b3a]/8">
-                                        <Layers className="h-4 w-4 shrink-0 text-[#1565c0]" aria-hidden="true" />
-                                        <span>全国の学習塾Web・DX支援</span>
-                                    </div>
-                                    {/* Non-linked Authority Badge */}
-                                    <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/75 p-3.5 text-xs leading-6 text-[#374151] sm:col-span-2">
-                                        <Star
-                                            className="mt-0.5 h-4 w-4 shrink-0 fill-amber-500 text-amber-500"
-                                            aria-hidden="true"
-                                        />
-                                        <span>
-                                            <strong className="block text-[#0b1b3a]">
+                                        {/* Non-linked Authority Proof Pill */}
+                                        <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-2xl bg-[#faf8f4] px-4 py-2.5 text-xs font-bold text-[#161614] ring-1 ring-[#161614]/8">
+                                            <Star
+                                                className="h-3.5 w-3.5 shrink-0 fill-[#f15a24] text-[#f15a24]"
+                                                aria-hidden="true"
+                                            />
+                                            <span>
                                                 {STREET_ACADEMY_STATS.authoritySummary} ｜ ストアカAI学習講座 開催
                                                 {STREET_ACADEMY_STATS.eventsHeld}・受講
                                                 {STREET_ACADEMY_STATS.studentsCount}・評価
                                                 {STREET_ACADEMY_STATS.rating}
-                                            </strong>
-                                            {STREET_ACADEMY_STATS.asOf}の実測値。
-                                        </span>
+                                            </span>
+                                        </div>
+
+                                        <div id="contact" className="mt-6 flex flex-wrap gap-3">
+                                            <a
+                                                href={CONTACT_URLS.parentSupport}
+                                                data-audience="parent"
+                                                className="inline-flex items-center gap-2 rounded-full border border-[#161614]/20 px-4 py-2 text-xs font-bold text-[#161614] transition hover:border-[#161614]"
+                                            >
+                                                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                                                info@edu-shift.com
+                                            </a>
+                                            <Link
+                                                to="/for-juku#contact"
+                                                className="inline-flex items-center gap-2 rounded-full bg-[#161614] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#2c2c28]"
+                                                onClick={() => trackJukuCta('company_juku_consult', '/for-juku#contact')}
+                                            >
+                                                <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                                学習塾の先生のご相談
+                                            </Link>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Compact Contact Card */}
-                            <div id="contact" className="rounded-3xl border border-[#0b1b3a]/12 bg-white p-7 shadow-sm sm:p-9">
-                                <p className="p-eyebrow">CONTACT</p>
-                                <h2 className="p-serif text-2xl font-bold text-[#0b1b3a]">運営情報・お問い合わせ</h2>
-                                <dl className="mt-4 divide-y divide-[#0b1b3a]/10 text-sm">
-                                    <div className="grid grid-cols-[84px_1fr] gap-3 py-3">
-                                        <dt className="font-semibold text-[#64748b]">屋号</dt>
-                                        <dd className="font-bold text-[#0b1b3a]">EduShift（エデュシフト）</dd>
-                                    </div>
-                                    <div className="grid grid-cols-[84px_1fr] gap-3 py-3">
-                                        <dt className="font-semibold text-[#64748b]">所在地</dt>
-                                        <dd className="text-[#1e293b]">
-                                            〒150-0021 東京都渋谷区恵比寿西2-4-8 ウィンド恵比寿ビル8F
-                                        </dd>
-                                    </div>
-                                    <div className="grid grid-cols-[84px_1fr] gap-3 py-3">
-                                        <dt className="font-semibold text-[#64748b]">メール</dt>
-                                        <dd className="text-[#1e293b]">info@edu-shift.com</dd>
-                                    </div>
-                                </dl>
-
-                                <div className="mt-5 flex flex-wrap gap-3">
-                                    <a
-                                        href={CONTACT_URLS.parentSupport}
-                                        data-audience="parent"
-                                        className="inline-flex items-center gap-2 rounded-xl border border-[#0b1b3a]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#0b1b3a] transition hover:border-[#0b1b3a]"
-                                    >
-                                        <Mail className="h-3.5 w-3.5 text-[#008084]" aria-hidden="true" />
-                                        メールで問い合わせる
-                                    </a>
-                                    <Link
-                                        to="/for-juku#contact"
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[#0b1b3a] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1d3565]"
-                                        onClick={() => trackJukuCta('company_juku_consult', '/for-juku#contact')}
-                                    >
-                                        <Building2 className="h-3.5 w-3.5 text-[#7df9f0]" aria-hidden="true" />
-                                        学習塾の先生のご相談
-                                    </Link>
+                            {/* Minimal Hairline FAQ */}
+                            <div id="faq" className="mt-20 scroll-mt-24">
+                                <div className="text-center">
+                                    <p className="text-xs font-black tracking-[0.14em] text-[#f15a24]">FAQS</p>
+                                    <h2 className="e-display mt-2 text-[28px] text-[#161614] sm:text-[38px]">
+                                        よくある質問
+                                    </h2>
                                 </div>
-                            </div>
-                        </div>
 
-                        {/* Compact FAQ Accordion */}
-                        <div id="faq" className="mx-auto mt-16 max-w-4xl scroll-mt-24">
-                            <div className="text-center">
-                                <p className="p-eyebrow justify-center">FAQ</p>
-                                <h2 className="p-h2">よくある質問</h2>
-                            </div>
-                            <div className="p-faq-list">
-                                {PARENT_FAQS.map((faq) => (
-                                    <details key={faq.q} className="p-faq-item">
-                                        <summary>{faq.q}</summary>
-                                        <p className="p-faq-answer">{faq.a}</p>
-                                    </details>
-                                ))}
+                                <div className="mt-8 border-t border-[#161614]/12">
+                                    {PARENT_FAQS.map((faq) => (
+                                        <details key={faq.q} className="e-faq-item">
+                                            <summary>{faq.q}</summary>
+                                            <p className="e-faq-answer">{faq.a}</p>
+                                        </details>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>
