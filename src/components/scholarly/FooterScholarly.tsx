@@ -59,9 +59,9 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                                     宿題仕分け＆計画プランナー<span aria-hidden="true">↗</span>
                                 </a>
                             </li>
-                            <li><a href={parentAnchor('scenes')}>活用シーン（中受・高受）</a></li>
-                            <li><a href={parentAnchor('pricing')}>料金・プラン</a></li>
-                            <li><a href={parentAnchor('courses')}>オンラインAI活用講座（ストアカ）</a></li>
+                            <li><a href={parentAnchor('apps')}>アプリによる学習支援</a></li>
+                            <li><a href={parentAnchor('courses')}>AIの活用講座（保護者・講師向け）</a></li>
+                            <li><a href={parentAnchor('juku')}>学習塾支援</a></li>
                             <li><a href={parentAnchor('faq')}>よくある質問</a></li>
                         </ul>
                     </div>
