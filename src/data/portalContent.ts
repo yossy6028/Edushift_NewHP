@@ -40,10 +40,26 @@ export const PRODUCT_URLS = {
         'https://auto-tensaku-system.vercel.app/grading?utm_source=edushift_hp&utm_medium=juku_partner_taskal',
 } as const;
 
+/**
+ * ストアカ メイン講座の申込URL（自己集客URLへの差し替えポイント）
+ * ストアカの「自己集客URL」発行後は、この1定数を差し替えるだけで
+ * トップページのメインCTAすべてに反映されます（手数料 30% → 10%）。
+ */
+export const STREET_ACADEMY_LECTURE_URL =
+    'https://www.street-academy.com/myclass/213386';
+
+/** ストアカ 応用講座（Codex）の補足リンクURL（自己集客URL差し替え時はここを更新） */
+export const STREET_ACADEMY_CODEX_URL =
+    'https://www.street-academy.com/myclass/220370';
+
+/** ストアカ 講師プロフィールページの補足リンクURL */
+export const STREET_ACADEMY_TEACHER_URL =
+    'https://www.street-academy.com/steachers/867576';
+
 export const STREET_ACADEMY_URLS = {
-    teacher: 'https://www.street-academy.com/steachers/867576',
-    introCourse: 'https://www.street-academy.com/myclass/213386',
-    codexCourse: 'https://www.street-academy.com/myclass/220370',
+    teacher: STREET_ACADEMY_TEACHER_URL,
+    introCourse: STREET_ACADEMY_LECTURE_URL,
+    codexCourse: STREET_ACADEMY_CODEX_URL,
 } as const;
 
 export const STREET_ACADEMY_STATS = {
@@ -51,6 +67,7 @@ export const STREET_ACADEMY_STATS = {
     instructorName: '吉井 勝彦',
     instructorCredentials:
         '大手進学塾で20年以上教室長・管理職歴任、独立後の中学受験オンライン指導100名超',
+    authoritySummary: '大手進学塾20年・指導100名超',
     eventsHeld: '12回',
     studentsCount: '13名',
     rating: '★5.0',
@@ -73,58 +90,33 @@ export const STREET_ACADEMY_REVIEWS: StreetAcademyReview[] = [
     },
 ];
 
-export type StreetAcademyCourse = {
-    id: string;
-    gaId: string;
-    categoryBadge: string;
-    formatBadge: string;
-    highlightBadge: string;
-    title: string;
-    url: string;
-    summary: string;
-    points: string[];
-    ctaLabel: string;
-    variant: 'primary-sub' | 'secondary-sub';
-};
+export const STREET_ACADEMY_PRIMARY_LECTURE = {
+    gaId: 'staca_lecture_main_213386',
+    categoryBadge: '定番・入門実践',
+    formatBadge: 'オンライン60分',
+    highlightBadge: 'ストアカ ★5.0レビュー掲載',
+    headlineLead: '60分で我が子専用のAI復習計画・',
+    headlineTail: 'プロンプトを直接つくる実践講座',
+    officialTitle: '資格・進学｜ChatGPT・Claudeで自分専用AI学習法',
+    url: STREET_ACADEMY_LECTURE_URL,
+    summary:
+        'AIに答えを丸写しさせるのではなく、「難しい内容の噛み砕き・重要事項整理・確認問題作成・間違い直し・試験日からの逆算復習計画」という繰り返し使える『AI学習の型』を60分で身につける実践講座です。',
+    points: [
+        '答えを先に見せないヒント設計と、難しい単元の噛み砕き・重要事項整理',
+        '確認問題の作成・弱点やり直し問題・間違い直しを家庭で回す具体的手順',
+        '試験日からの逆算復習計画と、個人情報・誤情報（ハルシネーション）対策',
+    ],
+    ctaLabel: 'ストアカで講座詳細・開催日程を見る',
+} as const;
 
-export const STREET_ACADEMY_COURSES: StreetAcademyCourse[] = [
-    {
-        id: 'intro-ai-study',
-        gaId: 'streetacademy_course_intro_213386',
-        categoryBadge: '定番・入門実践',
-        formatBadge: 'オンライン60分',
-        highlightBadge: '★5.0レビュー掲載講座',
-        title: '資格・進学｜ChatGPT・Claudeで自分専用AI学習法',
-        url: STREET_ACADEMY_URLS.introCourse,
-        summary:
-            'AIに答えを丸写しさせるのではなく、「難しい内容の噛み砕き・重要事項整理・確認問題作成・間違い直し・試験日からの逆算復習計画」という繰り返し使える「AI学習の型」を60分で身につける実践講座です。',
-        points: [
-            '答えを先に見せないヒント設計と、難しい単元の噛み砕き・重要事項整理',
-            '確認問題の作成・弱点やり直し問題・間違い直しを家庭で回す具体的手順',
-            '試験日からの逆算復習計画と、個人情報・誤情報（ハルシネーション）対策',
-        ],
-        ctaLabel: 'ストアカで講座詳細・日程を見る',
-        variant: 'primary-sub',
-    },
-    {
-        id: 'codex-exam-app',
-        gaId: 'streetacademy_course_codex_220370',
-        categoryBadge: '応用・家庭専用ツール',
-        formatBadge: 'オンライン60分',
-        highlightBadge: '¥3,000',
-        title: 'ChatGPT Codex活用｜受験対策アプリを自分でつくる方法',
-        url: STREET_ACADEMY_URLS.codexCourse,
-        summary:
-            'プログラミング未経験の保護者でも、「今週つまずいた語彙・漢字・間違いノート」など家庭ごとの課題を、安全条件（答えを先に見せない・個人情報を入れない）を守った小さな学習ツールに変える60分並走実習です。',
-        points: [
-            'プログラミング未経験でも60分で並走：家庭専用の小さな受験対策ツールを作成',
-            '「今週つまずいた語彙・漢字・間違いノート」を弱点やり直し問題として即教材化',
-            '答えを先に見せないヒント設計・個人情報を入れない安全条件・誤情報対策を実装',
-        ],
-        ctaLabel: 'ストアカで講座詳細・日程を見る',
-        variant: 'secondary-sub',
-    },
-];
+export const STREET_ACADEMY_CODEX_SUPPLEMENT = {
+    gaId: 'staca_lecture_supplement_codex_220370',
+    title: 'ChatGPT Codex活用｜受験対策アプリを自分でつくる方法',
+    meta: 'オンライン60分・¥3,000',
+    summary:
+        'プログラミング未経験の保護者でも、「今週つまずいた語彙・漢字・間違いノート」を安全条件（答えを先に見せない・個人情報を入れない）を守った小さな学習ツールに変える応用並走実習',
+    url: STREET_ACADEMY_CODEX_URL,
+} as const;
 
 export type ParentFaqItem = {
     q: string;

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import logoImg from '../../assets/logo-shift-mark.png';
-import { CONTACT_URLS, PRODUCT_URLS, STREET_ACADEMY_URLS } from '../../data/portalContent';
+import { CONTACT_URLS, PRODUCT_URLS, STREET_ACADEMY_TEACHER_URL } from '../../data/portalContent';
 import { trackJukuCta, trackParentCta, trackStreetAcademyCta } from '../../utils/gtag';
 
 export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage' }) => {
@@ -114,14 +114,14 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                             </li>
                             <li>
                                 <a
-                                    href={STREET_ACADEMY_URLS.teacher}
+                                    href={STREET_ACADEMY_TEACHER_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="s-footer-ext"
                                     onClick={() =>
                                         trackStreetAcademyCta(
                                             'footer_streetacademy_teacher',
-                                            STREET_ACADEMY_URLS.teacher,
+                                            STREET_ACADEMY_TEACHER_URL,
                                         )
                                     }
                                 >

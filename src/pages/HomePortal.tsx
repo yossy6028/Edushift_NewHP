@@ -30,10 +30,12 @@ import {
     CONTACT_URLS,
     PARENT_FAQS,
     PRODUCT_URLS,
-    STREET_ACADEMY_COURSES,
+    STREET_ACADEMY_CODEX_SUPPLEMENT,
+    STREET_ACADEMY_LECTURE_URL,
+    STREET_ACADEMY_PRIMARY_LECTURE,
     STREET_ACADEMY_REVIEWS,
     STREET_ACADEMY_STATS,
-    STREET_ACADEMY_URLS,
+    STREET_ACADEMY_TEACHER_URL,
 } from '../data/portalContent';
 import { trackJukuCta, trackParentCta, trackStreetAcademyCta } from '../utils/gtag';
 import autoTensakuImg from '../assets/auto-tensaku-screenshot.jpg';
@@ -207,28 +209,23 @@ export const HomePortal = () => {
                                     ))}
                                 </dl>
 
-                                {/* Social Proof Strip (Secondary to Home Learning AI Apps) */}
-                                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border border-[#0b1b3a]/12 bg-white/90 px-4 py-2.5 text-xs shadow-sm">
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#0b1b3a]">
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 font-bold text-amber-800 ring-1 ring-amber-200/80">
-                                            <Star
-                                                className="h-3 w-3 fill-amber-500 text-amber-500"
-                                                aria-hidden="true"
-                                            />
-                                            <span>評価 {STREET_ACADEMY_STATS.rating}</span>
+                                {/* Authority Proof Strip (Non-linked trust booster for Hero App CTAs) */}
+                                <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-[#0b1b3a]/12 bg-white/90 px-4 py-2.5 text-xs text-[#0b1b3a] shadow-sm">
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 font-bold text-amber-800 ring-1 ring-amber-200/80">
+                                        <Star
+                                            className="h-3 w-3 fill-amber-500 text-amber-500"
+                                            aria-hidden="true"
+                                        />
+                                        <span>評価 {STREET_ACADEMY_STATS.rating}</span>
+                                    </span>
+                                    <span className="font-semibold leading-5">
+                                        {STREET_ACADEMY_STATS.authoritySummary}
+                                        <span className="mx-1.5 text-[#0b1b3a]/30" aria-hidden="true">
+                                            ｜
                                         </span>
-                                        <span className="font-semibold">
-                                            ストアカAI学習講座 開催{STREET_ACADEMY_STATS.eventsHeld}・受講
-                                            {STREET_ACADEMY_STATS.studentsCount}
-                                        </span>
-                                    </div>
-                                    <a
-                                        href="#courses"
-                                        className="inline-flex shrink-0 items-center gap-1 font-bold text-[#007a7e] underline-offset-4 transition hover:text-[#0b1b3a] hover:underline"
-                                    >
-                                        <span>使い方を直接学ぶ</span>
-                                        <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                    </a>
+                                        ストアカAI学習講座 開催{STREET_ACADEMY_STATS.eventsHeld}・受講
+                                        {STREET_ACADEMY_STATS.studentsCount}
+                                    </span>
                                 </div>
                             </div>
 
@@ -1246,119 +1243,48 @@ export const HomePortal = () => {
                             </p>
                         </div>
 
-                        {/* Verified Street Academy Track Record & Real Reviews */}
-                        <div className="mt-9 overflow-hidden rounded-3xl border border-[#0b1b3a]/12 bg-[linear-gradient(135deg,#0b1b3a_0%,#122f5e_62%,#0d4659_100%)] p-6 text-white shadow-[0_18px_42px_rgba(11,27,58,0.12)] sm:p-8">
-                            <div className="grid gap-7 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
-                                <div>
-                                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#80e6dc]/35 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-[#80e6dc]">
-                                        <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                        <span>ストアカ公式開催実績（{STREET_ACADEMY_STATS.asOf}）</span>
-                                    </div>
-                                    <p className="p-serif mt-3.5 text-lg font-bold leading-snug text-white sm:text-xl">
-                                        {STREET_ACADEMY_STATS.pageTitle}
-                                    </p>
-                                    <p className="mt-1.5 text-xs leading-6 text-white/75">
-                                        講師：{STREET_ACADEMY_STATS.instructorName}（
-                                        {STREET_ACADEMY_STATS.instructorCredentials}）
-                                    </p>
-
-                                    <dl className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
-                                        <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-3 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-white/75">開催実績</dt>
-                                            <dd className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                                                {STREET_ACADEMY_STATS.eventsHeld}
-                                            </dd>
-                                        </div>
-                                        <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-3 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-white/75">累計受講</dt>
-                                            <dd className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                                                {STREET_ACADEMY_STATS.studentsCount}
-                                            </dd>
-                                        </div>
-                                        <div className="rounded-2xl border border-amber-300/35 bg-amber-400/15 px-3 py-3 text-center">
-                                            <dt className="text-[10.5px] font-semibold text-amber-100">レビュー評価</dt>
-                                            <dd className="mt-1 text-xl font-extrabold tracking-tight text-amber-300 sm:text-2xl">
-                                                {STREET_ACADEMY_STATS.rating}
-                                            </dd>
-                                        </div>
-                                    </dl>
-                                </div>
-
-                                <div className="space-y-3">
-                                    <p className="text-[11px] font-bold tracking-[0.12em] text-[#80e6dc]">
-                                        VERIFIED STUDENT REVIEWS · 受講者レビュー（ストアカ掲載）
-                                    </p>
-                                    {STREET_ACADEMY_REVIEWS.map((review) => (
-                                        <blockquote
-                                            key={review.quote}
-                                            className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm"
-                                        >
-                                            <div className="flex items-start gap-2.5">
-                                                <Quote
-                                                    className="mt-0.5 h-4 w-4 shrink-0 text-[#80e6dc]"
-                                                    aria-hidden="true"
-                                                />
-                                                <div>
-                                                    <p className="text-[13.5px] font-semibold leading-relaxed text-white">
-                                                        「{review.quote}」
-                                                    </p>
-                                                    <footer className="mt-1.5 flex items-center gap-2 text-[11px] text-white/75">
-                                                        <span className="font-bold text-amber-300" aria-label="評価5点満点中5点">
-                                                            ★★★★★
-                                                        </span>
-                                                        <span>{review.meta}</span>
-                                                    </footer>
-                                                </div>
-                                            </div>
-                                        </blockquote>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Two Published Street Academy Courses */}
-                        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                            {STREET_ACADEMY_COURSES.map((course, idx) => (
-                                <article
-                                    key={course.id}
-                                    className="flex flex-col justify-between rounded-3xl border border-[#0b1b3a]/14 bg-white p-7 shadow-[0_12px_32px_rgba(11,27,58,0.06)] transition hover:border-[#00a4a8]/45 sm:p-8"
-                                >
+                        {/* Single Focused Workshop Card (Main CTA unified to /myclass/213386) */}
+                        <article className="mt-9 overflow-hidden rounded-3xl border border-[#0b1b3a]/14 bg-white shadow-[0_16px_42px_rgba(11,27,58,0.08)]">
+                            <div className="grid items-stretch lg:grid-cols-[1.08fr_0.92fr]">
+                                {/* Left: Primary Lecture Copy + Single Main CTA */}
+                                <div className="flex flex-col justify-between p-7 sm:p-9">
                                     <div>
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-[11px] font-bold ${
-                                                    idx === 0
-                                                        ? 'bg-[#0b1b3a] text-white'
-                                                        : 'bg-[#1565c0] text-white'
-                                                }`}
-                                            >
-                                                {course.categoryBadge}
+                                            <span className="rounded-full bg-[#0b1b3a] px-3 py-1 text-[11px] font-bold text-white">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.categoryBadge}
                                             </span>
                                             <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf8f7] px-3 py-1 text-[11px] font-bold text-[#007a7e]">
                                                 <Video className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                                {course.formatBadge}
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.formatBadge}
                                             </span>
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-[11px] font-bold ${
-                                                    idx === 0
-                                                        ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
-                                                        : 'bg-[#eef5fc] text-[#0d47a1]'
-                                                }`}
-                                            >
-                                                {course.highlightBadge}
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200">
+                                                <Star
+                                                    className="h-3 w-3 fill-amber-500 text-amber-500"
+                                                    aria-hidden="true"
+                                                />
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.highlightBadge}
                                             </span>
                                         </div>
 
-                                        <h3 className="p-serif mt-4 text-xl font-bold leading-snug text-[#0b1b3a] sm:text-[22px]">
-                                            {course.title}
+                                        <h3 className="p-serif mt-4 text-2xl font-bold leading-snug text-[#0b1b3a] sm:text-[26px]">
+                                            <span className="inline-block">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.headlineLead}
+                                            </span>
+                                            <span className="inline-block">
+                                                {STREET_ACADEMY_PRIMARY_LECTURE.headlineTail}
+                                            </span>
                                         </h3>
 
-                                        <p className="mt-3 text-sm leading-[1.85] text-[#374151]">
-                                            {course.summary}
+                                        <p className="mt-2 inline-block rounded-lg bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#475569] ring-1 ring-[#0b1b3a]/10">
+                                            ストアカ掲載講座名：{STREET_ACADEMY_PRIMARY_LECTURE.officialTitle}
+                                        </p>
+
+                                        <p className="mt-4 text-[15px] leading-[1.85] text-[#374151]">
+                                            {STREET_ACADEMY_PRIMARY_LECTURE.summary}
                                         </p>
 
                                         <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-[#1e293b]">
-                                            {course.points.map((point) => (
+                                            {STREET_ACADEMY_PRIMARY_LECTURE.points.map((point) => (
                                                 <li key={point} className="flex items-start gap-2.5">
                                                     <CheckCircle2
                                                         className="mt-0.5 h-4 w-4 shrink-0 text-[#00a4a8]"
@@ -1372,53 +1298,136 @@ export const HomePortal = () => {
 
                                     <div className="mt-7">
                                         <a
-                                            href={course.url}
+                                            href={STREET_ACADEMY_LECTURE_URL}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={
-                                                course.variant === 'primary-sub'
-                                                    ? 'p-btn-navy w-full !text-[14px]'
-                                                    : 'p-btn-secondary w-full !text-[14px]'
+                                            className="p-btn-navy w-full !text-[14.5px] sm:w-auto sm:!px-8"
+                                            onClick={() =>
+                                                trackStreetAcademyCta(
+                                                    STREET_ACADEMY_PRIMARY_LECTURE.gaId,
+                                                    STREET_ACADEMY_LECTURE_URL,
+                                                )
                                             }
-                                            onClick={() => trackStreetAcademyCta(course.gaId, course.url)}
                                         >
-                                            <span>{course.ctaLabel}</span>
+                                            <span>{STREET_ACADEMY_PRIMARY_LECTURE.ctaLabel}</span>
                                             <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                                         </a>
+                                        <p className="mt-2.5 text-[11.5px] text-[#64748b]">
+                                            ※ 外部サイト（ストアカ）の講座ページへ移動します。
+                                        </p>
                                     </div>
-                                </article>
-                            ))}
-                        </div>
+                                </div>
 
-                        {/* Street Academy Teacher Page Link Bar */}
-                        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#0b1b3a]/12 bg-[#f8fafc] px-6 py-5 sm:flex-row sm:items-center">
-                            <div>
-                                <p className="text-xs font-bold tracking-[0.06em] text-[#007a7e]">
-                                    STREET ACADEMY INSTRUCTOR PROFILE
-                                </p>
-                                <p className="p-serif mt-1 text-base font-bold text-[#0b1b3a]">
-                                    ストアカ講師ページで全レビュー・最新の開催日程を確認する
-                                </p>
-                                <p className="mt-0.5 text-xs text-[#475569]">
-                                    「{STREET_ACADEMY_STATS.pageTitle}」（外部サイト：ストアカへ移動します）
-                                </p>
+                                {/* Right: Verified Track Record & Real Student Reviews */}
+                                <div className="flex flex-col justify-between border-t border-[#0b1b3a]/10 bg-[linear-gradient(145deg,#0b1b3a_0%,#122f5e_62%,#0d4659_100%)] p-7 text-white sm:p-9 lg:border-l lg:border-t-0">
+                                    <div>
+                                        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#80e6dc]/35 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-[#80e6dc]">
+                                            <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                            <span>ストアカ公式開催実績（{STREET_ACADEMY_STATS.asOf}）</span>
+                                        </div>
+
+                                        <p className="p-serif mt-3.5 text-lg font-bold leading-snug text-white">
+                                            {STREET_ACADEMY_STATS.pageTitle}
+                                        </p>
+                                        <p className="mt-1.5 text-xs leading-6 text-white/75">
+                                            講師：{STREET_ACADEMY_STATS.instructorName}（
+                                            {STREET_ACADEMY_STATS.instructorCredentials}）
+                                        </p>
+
+                                        <dl className="mt-5 grid grid-cols-3 gap-2.5">
+                                            <div className="rounded-2xl border border-white/15 bg-white/10 px-2.5 py-3 text-center">
+                                                <dt className="text-[10.5px] font-semibold text-white/75">開催実績</dt>
+                                                <dd className="mt-1 text-xl font-extrabold tracking-tight text-white">
+                                                    {STREET_ACADEMY_STATS.eventsHeld}
+                                                </dd>
+                                            </div>
+                                            <div className="rounded-2xl border border-white/15 bg-white/10 px-2.5 py-3 text-center">
+                                                <dt className="text-[10.5px] font-semibold text-white/75">累計受講</dt>
+                                                <dd className="mt-1 text-xl font-extrabold tracking-tight text-white">
+                                                    {STREET_ACADEMY_STATS.studentsCount}
+                                                </dd>
+                                            </div>
+                                            <div className="rounded-2xl border border-amber-300/35 bg-amber-400/15 px-2.5 py-3 text-center">
+                                                <dt className="text-[10.5px] font-semibold text-amber-100">
+                                                    レビュー評価
+                                                </dt>
+                                                <dd className="mt-1 text-xl font-extrabold tracking-tight text-amber-300">
+                                                    {STREET_ACADEMY_STATS.rating}
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+
+                                    <div className="mt-6 space-y-3 border-t border-white/15 pt-5">
+                                        <p className="text-[10.5px] font-bold tracking-[0.12em] text-[#80e6dc]">
+                                            VERIFIED STUDENT REVIEWS · 受講者レビュー
+                                        </p>
+                                        {STREET_ACADEMY_REVIEWS.map((review) => (
+                                            <blockquote
+                                                key={review.quote}
+                                                className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm"
+                                            >
+                                                <div className="flex items-start gap-2.5">
+                                                    <Quote
+                                                        className="mt-0.5 h-4 w-4 shrink-0 text-[#80e6dc]"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <div>
+                                                        <p className="text-[13px] font-semibold leading-relaxed text-white">
+                                                            「{review.quote}」
+                                                        </p>
+                                                        <footer className="mt-1 flex items-center gap-2 text-[11px] text-white/75">
+                                                            <span
+                                                                className="font-bold text-amber-300"
+                                                                aria-label="評価5点満点中5点"
+                                                            >
+                                                                ★★★★★
+                                                            </span>
+                                                            <span>{review.meta}</span>
+                                                        </footer>
+                                                    </div>
+                                                </div>
+                                            </blockquote>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
+                        </article>
+
+                        {/* Understated Supplemental Text Links (Non-competing with Main CTA) */}
+                        <p className="mt-4 px-1 text-xs leading-6 text-[#64748b]">
+                            ※ 受講者レビュー一覧は
                             <a
-                                href={STREET_ACADEMY_URLS.teacher}
+                                href={STREET_ACADEMY_TEACHER_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#0b1b3a]/25 bg-white px-5 py-3 text-xs font-bold text-[#0b1b3a] shadow-sm transition hover:border-[#0b1b3a] hover:bg-[#0b1b3a] hover:text-white"
+                                className="mx-1 font-semibold text-[#334155] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[#0b1b3a]"
                                 onClick={() =>
                                     trackStreetAcademyCta(
-                                        'courses_section_teacher_profile',
-                                        STREET_ACADEMY_URLS.teacher,
+                                        'staca_lecture_supplement_teacher_profile',
+                                        STREET_ACADEMY_TEACHER_URL,
                                     )
                                 }
                             >
-                                <span>ストアカ講師ページを見る</span>
-                                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                ストアカ講師ページ
                             </a>
-                        </div>
+                            で確認できます。家庭ごとの語彙・漢字・間違いノートを安全条件付きで小さな学習ツールに変える応用実習に関心がある方は、
+                            <a
+                                href={STREET_ACADEMY_CODEX_SUPPLEMENT.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mx-1 font-semibold text-[#334155] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[#0b1b3a]"
+                                onClick={() =>
+                                    trackStreetAcademyCta(
+                                        STREET_ACADEMY_CODEX_SUPPLEMENT.gaId,
+                                        STREET_ACADEMY_CODEX_SUPPLEMENT.url,
+                                    )
+                                }
+                            >
+                                {STREET_ACADEMY_CODEX_SUPPLEMENT.title}（{STREET_ACADEMY_CODEX_SUPPLEMENT.meta}）
+                            </a>
+                            もご覧ください。
+                        </p>
                     </div>
                 </section>
 
@@ -1468,37 +1477,21 @@ export const HomePortal = () => {
                                             学習塾向けHP制作・業務アプリ開発も行う教育事業者が運営しているため安心。
                                         </span>
                                     </div>
-                                    <a
-                                        href={STREET_ACADEMY_URLS.teacher}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group flex items-start justify-between gap-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-6 text-[#374151] transition hover:border-amber-300 hover:bg-amber-50 sm:col-span-2"
-                                        onClick={() =>
-                                            trackStreetAcademyCta(
-                                                'founder_badge_streetacademy_teacher',
-                                                STREET_ACADEMY_URLS.teacher,
-                                            )
-                                        }
-                                    >
-                                        <div className="flex items-start gap-2.5">
-                                            <Star
-                                                className="mt-0.5 h-4 w-4 shrink-0 fill-amber-500 text-amber-500"
-                                                aria-hidden="true"
-                                            />
-                                            <span>
-                                                <strong className="block text-[#0b1b3a]">
-                                                    ストアカAI学習講座：開催{STREET_ACADEMY_STATS.eventsHeld}・受講
-                                                    {STREET_ACADEMY_STATS.studentsCount}・評価
-                                                    {STREET_ACADEMY_STATS.rating}
-                                                </strong>
-                                                {STREET_ACADEMY_STATS.asOf}の実測値。保護者・受験生向けオンライン講座の公開レビューを確認できます。
-                                            </span>
-                                        </div>
-                                        <ExternalLink
-                                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0b1b3a]/60 transition group-hover:text-[#0b1b3a]"
+                                    <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-6 text-[#374151] sm:col-span-2">
+                                        <Star
+                                            className="mt-0.5 h-4 w-4 shrink-0 fill-amber-500 text-amber-500"
                                             aria-hidden="true"
                                         />
-                                    </a>
+                                        <span>
+                                            <strong className="block text-[#0b1b3a]">
+                                                {STREET_ACADEMY_STATS.authoritySummary} ｜ ストアカAI学習講座 開催
+                                                {STREET_ACADEMY_STATS.eventsHeld}・受講
+                                                {STREET_ACADEMY_STATS.studentsCount}・評価
+                                                {STREET_ACADEMY_STATS.rating}
+                                            </strong>
+                                            {STREET_ACADEMY_STATS.asOf}の実測値。現役指導者が保護者・受験生向けオンライン講座も継続開催しています。
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
 
