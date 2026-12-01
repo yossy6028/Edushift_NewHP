@@ -23,6 +23,8 @@ if (locs.length === 0) {
 const errors = [];
 const titles = new Map();
 
+const FORBIDDEN_FOUNDER_BIO_RE = /元高校教員|高校教員|元教員/;
+
 for (const { fullUrl, path } of locs) {
     const filePath =
         path === '/' ? join(DIST, 'index.html') : join(DIST, ...path.split('/').filter(Boolean), 'index.html');
@@ -97,7 +99,7 @@ for (const { fullUrl, path } of locs) {
     if (/NG声かけ|OK声かけ/.test(rootHtml)) {
         errors.push(`[${path}] 禁止コピー（NG/OK声かけ）が検出されました`);
     }
-    if (/元高校教員|高校教員|代表は元教員|元教員・/.test(html)) {
+    if (FORBIDDEN_FOUNDER_BIO_RE.test(html)) {
         errors.push(`[${path}] 事実誤認の代表プロフィール表記（元高校教員・元教員）が検出されました`);
     }
 }
@@ -106,7 +108,7 @@ for (const { fullUrl, path } of locs) {
 const llmsPath = join(DIST, 'llms.txt');
 if (existsSync(llmsPath)) {
     const llmsText = readFileSync(llmsPath, 'utf8');
-    if (/元高校教員|高校教員|代表は元教員|元教員・/.test(llmsText)) {
+    if (FORBIDDEN_FOUNDER_BIO_RE.test(llmsText)) {
         errors.push('[llms.txt] 事実誤認の代表プロフィール表記（元高校教員・元教員）が検出されました');
     }
 }
