@@ -1175,7 +1175,7 @@ export const HomePortal = () => {
                                                     吉井 勝彦
                                                 </h2>
                                                 <p className="mt-1 text-xs font-bold text-[#63615b]">
-                                                    EduShift 代表 ／ 元高校教員・プロ受験国語講師
+                                                    EduShift 代表 ／ プロ受験国語講師
                                                 </p>
                                                 <p className="mt-4 text-sm leading-[1.85] text-[#4a4843]">
                                                     大手進学塾で20年以上教室長・管理職を歴任し、独立後の中学受験オンライン指導は100名超。現場の指導設計・記述採点基準・学習計画基準を、そのままAIアプリと講座・塾支援へ落とし込んでいます。
