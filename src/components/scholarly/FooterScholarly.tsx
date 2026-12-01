@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logoImg from '../../assets/logo-shift-mark.png';
-import { CONTACT_URLS, PRODUCT_URLS } from '../../data/portalContent';
-import { trackJukuCta, trackParentCta } from '../../utils/gtag';
+import { CONTACT_URLS, PRODUCT_URLS, STREET_ACADEMY_TEACHER_URL } from '../../data/portalContent';
+import { trackJukuCta, trackParentCta, trackStreetAcademyCta } from '../../utils/gtag';
 
 export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage' }) => {
     const parentAnchor = (hash: string) => (mode === 'home' ? `#${hash}` : `/#${hash}`);
@@ -59,8 +59,9 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                                     宿題仕分け＆計画プランナー<span aria-hidden="true">↗</span>
                                 </a>
                             </li>
-                            <li><a href={parentAnchor('scenes')}>活用シーン（中受・高受）</a></li>
-                            <li><a href={parentAnchor('pricing')}>料金・プラン</a></li>
+                            <li><a href={parentAnchor('apps')}>アプリによる学習支援</a></li>
+                            <li><a href={parentAnchor('courses')}>AIの活用講座（保護者・講師向け）</a></li>
+                            <li><a href={parentAnchor('juku')}>学習塾支援</a></li>
                             <li><a href={parentAnchor('faq')}>よくある質問</a></li>
                         </ul>
                     </div>
@@ -109,6 +110,22 @@ export const FooterScholarly = ({ mode = 'subpage' }: { mode?: 'home' | 'subpage
                             <li>
                                 <a href={CONTACT_URLS.jukuGeneral} data-audience="juku">
                                     お問い合わせ（メール）
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href={STREET_ACADEMY_TEACHER_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="s-footer-ext"
+                                    onClick={() =>
+                                        trackStreetAcademyCta(
+                                            'footer_streetacademy_teacher',
+                                            STREET_ACADEMY_TEACHER_URL,
+                                        )
+                                    }
+                                >
+                                    ストアカ講師ページ<span aria-hidden="true">↗</span>
                                 </a>
                             </li>
                             <li>

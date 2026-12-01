@@ -127,7 +127,7 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
 
     return (
         <header
-            className={`s-header p-header s-header-${mode}${scrolled ? ' is-scrolled' : ''}${navOpen ? ' is-nav-open' : ''}${inJukuSection ? ' has-juku-subnav' : ''}`}
+            className={`s-header p-header s-header-${mode}${isHome ? ' is-hero-dark' : ''}${scrolled ? ' is-scrolled' : ''}${navOpen ? ' is-nav-open' : ''}${inJukuSection ? ' has-juku-subnav' : ''}`}
         >
             <div className="s-container p-header-inner">
                 <Link to="/" className="s-brand p-brand" onClick={closeAll} aria-label="EduShift トップページへ">
@@ -139,18 +139,18 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
 
                 {/* Desktop Navigation: Parent/Student Main Menu + Visually Separated Juku Pill Dropdown */}
                 <nav className="p-desktop-nav" aria-label="主要ナビゲーション">
-                    <div className="p-nav-parent-group" aria-label="保護者・受験生向けメニュー">
-                        <a href={parentAnchor('tools')} className="p-nav-link" onClick={closeAll}>
-                            家庭学習AIツール
+                    <div className="p-nav-parent-group" aria-label="主要カテゴリメニュー">
+                        <a href={parentAnchor('apps')} className="p-nav-link" onClick={closeAll}>
+                            学習支援アプリ
                         </a>
-                        <a href={parentAnchor('scenes')} className="p-nav-link" onClick={closeAll}>
-                            活用シーン（中受・高受）
+                        <a href={parentAnchor('courses')} className="p-nav-link" onClick={closeAll}>
+                            AI活用講座
                         </a>
-                        <a href={parentAnchor('pricing')} className="p-nav-link" onClick={closeAll}>
-                            料金・プラン
+                        <a href={parentAnchor('juku')} className="p-nav-link" onClick={closeAll}>
+                            学習塾支援
                         </a>
                         <a href={parentAnchor('faq')} className="p-nav-link" onClick={closeAll}>
-                            よくある質問
+                            FAQ
                         </a>
                     </div>
 
@@ -288,9 +288,9 @@ export const HeaderScholarly = ({ mode = 'subpage' }: { mode?: NavMode }) => {
                 <div className="p-mobile-section">
                     <p className="p-mobile-section-label">保護者・受験生向け（家庭学習AI）</p>
                     <div className="p-mobile-links">
-                        <a href={parentAnchor('tools')} onClick={closeAll}>家庭学習AIツール</a>
-                        <a href={parentAnchor('scenes')} onClick={closeAll}>活用シーン（中学受験・高校受験）</a>
-                        <a href={parentAnchor('pricing')} onClick={closeAll}>料金・プラン</a>
+                        <a href={parentAnchor('apps')} onClick={closeAll}>01. アプリによる学習支援</a>
+                        <a href={parentAnchor('courses')} onClick={closeAll}>02. AIの活用講座（保護者・講師向け）</a>
+                        <a href={parentAnchor('juku')} onClick={closeAll}>03. 学習塾支援</a>
                         <a href={parentAnchor('faq')} onClick={closeAll}>よくある質問</a>
                     </div>
                     <div className="mt-3.5 flex flex-col gap-2.5">

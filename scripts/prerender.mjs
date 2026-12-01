@@ -139,9 +139,9 @@ const ROUTES = [
     {
         path: '/',
         isRoot: true,
-        title: 'EduShift | 中学受験・高校受験の家庭学習を、AIで効率化する',
+        title: 'EduShift | AIで、学びを最適化する',
         description:
-            '中学受験・高校受験の家庭学習を、AIで効率化するEduShift。3教科AI質問システム『EduShift AIチューター』（算/数・英・国・初回5問無料）、国語記述AI添削『Taskal AI』（初回6回無料）、宿題仕分け＆逆算プランナー（完全無料）で家庭学習を最短ルートへ。学習塾向けHP制作・AI導入にも対応。',
+            'AIで、学びを最適化するEduShift。3教科AI質問『EduShift AIチューター』・国語記述AI添削『Taskal AI』・宿題仕分けプランナーの学習支援アプリ、保護者・講師向けAI活用講座（ストアカ★5.0）、学習塾特化HP制作・DX支援の3軸で教育をアップデートします。',
         keepRootFaq: true,
     },
     {

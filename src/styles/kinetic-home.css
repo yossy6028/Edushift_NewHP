@@ -1,0 +1,649 @@
+/* ==========================================================================
+   EduShift Editorial Warm Modernism + Motion Design Engineering
+   Tokens & curves distilled from:
+   - Emil Kowalski Skills (custom ease-out / drawer curves, <300ms UI, press feedback, GPU-only)
+   - React Bits (restrained pointer-tracking SpotlightCard + CountUp)
+   - Transitions.dev (grid-template-rows accordion, directional arrow hover, origin-aware popover)
+   ========================================================================== */
+
+:root {
+    --e-bg: #faf8f4;
+    --e-stone: #f1eee8;
+    --e-stone-deep: #e6e1d7;
+    --e-ink: #161614;
+    --e-muted: #63615b;
+    --e-charcoal: #141413;
+    --e-accent: #f15a24;
+    --e-accent-hover: #dc4914;
+    --e-sky: #2b8ae2;
+    --e-olive: #4d5d3b;
+
+    /* Emil Kowalski custom motion curves */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Snappy UI duration scale */
+    --dur-press: 140ms;
+    --dur-fast: 180ms;
+    --dur-base: 240ms;
+    --dur-reveal: 420ms;
+}
+
+/* Prevent horizontal overflow without breaking position:sticky (dynamic-hp-motion pitfall #3/#10) */
+html {
+    overflow-x: clip;
+}
+
+.e-home-root {
+    background: var(--e-bg);
+    color: var(--e-ink);
+    font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+.e-display {
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.042em;
+}
+
+/* ---------- Floating Glass Pill Header (Home Only) ---------- */
+.p-header.is-hero-dark {
+    top: 18px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: min(1140px, calc(100% - 32px));
+    border-radius: 9999px;
+    background: rgba(24, 24, 21, 0.36) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+    transition:
+        background-color var(--dur-base) var(--ease-out),
+        border-color var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out);
+}
+
+.p-header.is-hero-dark .p-header-inner {
+    height: 62px;
+    padding-left: 22px;
+    padding-right: 16px;
+}
+
+.p-header.is-hero-dark .p-brand img {
+    height: 30px !important;
+}
+
+.p-header.is-hero-dark .s-brand-name {
+    font-family: "Inter", "Noto Sans JP", sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    color: #ffffff !important;
+}
+
+.p-header.is-hero-dark .s-brand-name em {
+    font-style: normal !important;
+    color: #ffffff !important;
+    opacity: 0.78;
+}
+
+.p-header.is-hero-dark .s-brand-sep,
+.p-header.is-hero-dark .s-brand-tag {
+    display: none;
+}
+
+.p-header.is-hero-dark .p-nav-link {
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    transition: color var(--dur-fast) ease;
+}
+
+.p-header.is-hero-dark .p-nav-link::after {
+    background: #ffffff;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.p-header.is-hero-dark .p-nav-link:hover {
+    color: #ffffff;
+}
+
+.p-header.is-hero-dark .p-juku-dropdown {
+    border-left-color: rgba(255, 255, 255, 0.22);
+    padding-left: 14px;
+}
+
+.p-header.is-hero-dark .p-juku-pill {
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        transform var(--dur-press) var(--ease-out);
+}
+
+.p-header.is-hero-dark .p-juku-pill:hover {
+    background: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: none;
+}
+
+.p-header.is-hero-dark .p-juku-pill:active {
+    transform: scale(0.97);
+}
+
+/* Origin-aware popover (Emil Kowalski + Transitions.dev asymmetric open/close) */
+.p-header .p-juku-popover {
+    transform-origin: top right;
+    transform: translateY(-4px) scale(0.96);
+    transition:
+        opacity 130ms var(--ease-out),
+        transform 130ms var(--ease-out),
+        visibility 130ms ease;
+}
+
+.p-header .p-juku-dropdown.is-open .p-juku-popover {
+    transform: translateY(0) scale(1);
+    transition:
+        opacity 190ms var(--ease-out),
+        transform 190ms var(--ease-out),
+        visibility 190ms ease;
+}
+
+.p-header.is-hero-dark .s-nav-toggle span {
+    background: #ffffff !important;
+}
+
+/* Scrolled Pill State (Warm Frosted Alabaster) */
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) {
+    background: rgba(250, 248, 244, 0.9) !important;
+    border-color: rgba(22, 22, 20, 0.1) !important;
+    box-shadow: 0 12px 32px rgba(22, 22, 20, 0.08);
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .s-brand-name,
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .s-brand-name em {
+    color: var(--e-ink) !important;
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .p-nav-link {
+    color: #3f3e3a;
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .p-nav-link::after {
+    background: var(--e-accent);
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .p-nav-link:hover {
+    color: var(--e-ink);
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .p-juku-dropdown {
+    border-left-color: rgba(22, 22, 20, 0.12);
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .p-juku-pill {
+    background: var(--e-ink);
+    border-color: var(--e-ink);
+    color: #ffffff;
+}
+
+.p-header.is-hero-dark.is-scrolled:not(.is-nav-open) .s-nav-toggle span {
+    background: var(--e-ink) !important;
+}
+
+/* Mobile drawer open: disable backdrop-filter on parent so fixed drawer spans viewport (pitfall #2) */
+.p-header.is-hero-dark.is-nav-open {
+    top: 0 !important;
+    left: 0 !important;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #faf8f4 !important;
+    border-color: rgba(22, 22, 20, 0.08) !important;
+}
+
+.p-header.is-hero-dark.is-nav-open .s-brand-name,
+.p-header.is-hero-dark.is-nav-open .s-brand-name em {
+    color: var(--e-ink) !important;
+}
+
+.p-header.is-hero-dark.is-nav-open .s-nav-toggle span {
+    background: var(--e-ink) !important;
+}
+
+@media (max-width: 980px) {
+    .p-header.is-hero-dark .p-mobile-drawer {
+        inset: 62px 0 0 0;
+        background: var(--e-bg);
+    }
+}
+
+/* ---------- Full-Bleed Editorial Hero Stage ---------- */
+.e-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: #1a1916;
+    color: #ffffff;
+    padding: 130px 0 64px;
+}
+
+@media (max-width: 768px) {
+    .e-hero {
+        min-height: 92svh;
+        padding: 110px 0 44px;
+    }
+}
+
+.e-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.e-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    animation: e-kenburns 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes e-kenburns {
+    0% { transform: scale(1.01) translate3d(0, 0, 0); }
+    100% { transform: scale(1.06) translate3d(-0.8%, -0.6%, 0); }
+}
+
+.e-hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(16, 16, 14, 0.28) 0%, rgba(16, 16, 14, 0.06) 36%, rgba(16, 16, 14, 0.48) 72%, rgba(16, 16, 14, 0.8) 100%),
+        radial-gradient(ellipse 75% 70% at 15% 88%, rgba(14, 14, 12, 0.64) 0%, transparent 72%);
+}
+
+/* SSG-safe Hero subtle entrance via @starting-style (always opacity: 1 in SSR HTML / LCP safe!) */
+.e-hero-enter {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 480ms var(--ease-out),
+        transform 480ms var(--ease-out);
+}
+
+.e-hero-enter--d1 { transition-delay: 70ms; }
+.e-hero-enter--d2 { transition-delay: 140ms; }
+.e-hero-enter--d3 { transition-delay: 210ms; }
+
+@starting-style {
+    .e-hero-enter {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* ---------- SSG-Safe Progressive Scroll Reveal ---------- */
+.e-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity var(--dur-reveal) var(--ease-out),
+        transform var(--dur-reveal) var(--ease-out);
+}
+
+.e-reveal[data-er-state="pending"] {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.e-reveal[data-er-state="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Tactile CTA Buttons + Directional Arrow Micro-Motion ---------- */
+.e-btn-orange {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 28px;
+    border-radius: 9999px;
+    background-color: var(--e-accent);
+    color: #ffffff;
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(241, 90, 36, 0.34);
+    transition:
+        transform var(--dur-press) var(--ease-out),
+        background-color var(--dur-fast) ease,
+        box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.e-btn-orange:hover {
+    background-color: var(--e-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(241, 90, 36, 0.42);
+}
+
+.e-btn-orange:active {
+    transform: scale(0.97);
+}
+
+.e-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 9999px;
+    background-color: var(--e-ink);
+    color: #ffffff;
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition:
+        transform var(--dur-press) var(--ease-out),
+        background-color var(--dur-fast) ease;
+}
+
+.e-btn-dark:hover {
+    background-color: #2c2c28;
+    transform: translateY(-1px);
+}
+
+.e-btn-dark:active {
+    transform: scale(0.97);
+}
+
+.e-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 22px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+        transform var(--dur-press) var(--ease-out),
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease;
+}
+
+.e-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.e-btn-ghost:active {
+    transform: scale(0.97);
+}
+
+/* Transitions.dev learn-more-hover arrow glide */
+.e-arrow-right,
+.e-arrow-up-right,
+.e-arrow-down {
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+a:hover .e-arrow-right,
+button:hover .e-arrow-right {
+    transform: translateX(3px);
+}
+
+a:hover .e-arrow-up-right,
+button:hover .e-arrow-up-right {
+    transform: translate(2px, -2px);
+}
+
+a:hover .e-arrow-down,
+button:hover .e-arrow-down {
+    transform: translateY(2px);
+}
+
+/* ---------- React Bits Inspired Subtle Spotlight Card ---------- */
+.e-spotlight-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+        transform var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        border-color var(--dur-fast) ease;
+}
+
+.e-spotlight-card:hover {
+    transform: translateY(-2px);
+}
+
+.e-spotlight-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.e-spotlight-border {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    opacity: 0;
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* ---------- Mechanical Split-Flap Counter Tile ---------- */
+.e-flap-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    height: 64px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #252522 0%, #171715 49%, #10100f 51%, #1b1b18 100%);
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    box-shadow:
+        0 8px 20px rgba(20, 20, 18, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.e-flap-tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 640px) {
+    .e-flap-tile {
+        min-width: 46px;
+        height: 54px;
+        font-size: 26px;
+    }
+}
+
+/* ---------- Editorial Cards ---------- */
+.e-card {
+    border-radius: 28px;
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 20, 0.08);
+    overflow: hidden;
+    transition:
+        transform var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        border-color var(--dur-fast) ease;
+}
+
+.e-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 44px -22px rgba(22, 22, 20, 0.14);
+    border-color: rgba(22, 22, 20, 0.14);
+}
+
+/* ---------- Transitions.dev Smooth Grid-Rows Accordion ---------- */
+.e-acc-item {
+    border-bottom: 1px solid rgba(22, 22, 20, 0.12);
+}
+
+.e-acc-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--e-ink);
+    transition: color var(--dur-fast) ease;
+}
+
+.e-acc-trigger:hover {
+    color: #000000;
+}
+
+.e-acc-trigger:active .e-acc-icon {
+    transform: scale(0.92);
+}
+
+.e-acc-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background-color: var(--e-stone);
+    color: var(--e-ink);
+    display: grid;
+    place-items: center;
+    transition:
+        transform 220ms var(--ease-out),
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.e-acc-item[data-open="true"] .e-acc-icon {
+    transform: rotate(45deg);
+    background-color: var(--e-ink);
+    color: #ffffff;
+}
+
+.e-acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 260ms var(--ease-drawer),
+        opacity 200ms var(--ease-out);
+}
+
+.e-acc-item[data-open="true"] .e-acc-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.e-acc-panel-inner {
+    overflow: hidden;
+}
+
+.e-faq-answer {
+    margin: 0;
+    padding: 0 0 24px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--e-muted);
+}
+
+/* Dark Minimal Footer Override on Home */
+.e-home-root .s-footer.p-footer {
+    background: #111110 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Full prefers-reduced-motion support ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .e-hero-img {
+        animation: none !important;
+    }
+
+    .e-hero-enter,
+    .e-reveal,
+    .e-card,
+    .e-spotlight-card,
+    .e-btn-orange,
+    .e-btn-dark,
+    .e-btn-ghost,
+    .e-arrow-right,
+    .e-arrow-up-right,
+    .e-arrow-down,
+    .e-acc-panel,
+    .e-acc-icon,
+    .p-header.is-hero-dark,
+    .p-header .p-juku-popover {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .e-reveal[data-er-state="pending"] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .e-spotlight-glow,
+    .e-spotlight-border {
+        display: none !important;
+    }
+}

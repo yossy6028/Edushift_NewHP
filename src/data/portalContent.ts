@@ -40,6 +40,84 @@ export const PRODUCT_URLS = {
         'https://auto-tensaku-system.vercel.app/grading?utm_source=edushift_hp&utm_medium=juku_partner_taskal',
 } as const;
 
+/**
+ * ストアカ メイン講座の申込URL（自己集客URLへの差し替えポイント）
+ * ストアカの「自己集客URL」発行後は、この1定数を差し替えるだけで
+ * トップページのメインCTAすべてに反映されます（手数料 30% → 10%）。
+ */
+export const STREET_ACADEMY_LECTURE_URL =
+    'https://www.street-academy.com/myclass/213386';
+
+/** ストアカ 応用講座（Codex）の補足リンクURL（自己集客URL差し替え時はここを更新） */
+export const STREET_ACADEMY_CODEX_URL =
+    'https://www.street-academy.com/myclass/220370';
+
+/** ストアカ 講師プロフィールページの補足リンクURL */
+export const STREET_ACADEMY_TEACHER_URL =
+    'https://www.street-academy.com/steachers/867576';
+
+export const STREET_ACADEMY_URLS = {
+    teacher: STREET_ACADEMY_TEACHER_URL,
+    introCourse: STREET_ACADEMY_LECTURE_URL,
+    codexCourse: STREET_ACADEMY_CODEX_URL,
+} as const;
+
+export const STREET_ACADEMY_STATS = {
+    pageTitle: '受験×AI｜現場20年の塾講師が伝える学習法',
+    instructorName: '吉井 勝彦',
+    instructorCredentials:
+        '大手進学塾で20年以上教室長・管理職歴任、独立後の中学受験オンライン指導100名超',
+    authoritySummary: '大手進学塾20年・指導100名超',
+    eventsHeld: '12回',
+    studentsCount: '13名',
+    rating: '★5.0',
+    asOf: '2026年11月30日時点',
+} as const;
+
+export type StreetAcademyReview = {
+    quote: string;
+    meta: string;
+};
+
+export const STREET_ACADEMY_REVIEWS: StreetAcademyReview[] = [
+    {
+        quote: 'AIの活用方法が学べ、すぐ実践できる講座',
+        meta: '2026年4月 オンライン受講',
+    },
+    {
+        quote: '画面共有して頂き分かりやすく、初心者にとって学びになる講座でした',
+        meta: '2026年6月 オンライン受講',
+    },
+];
+
+export const STREET_ACADEMY_PRIMARY_LECTURE = {
+    gaId: 'staca_lecture_main_213386',
+    categoryBadge: '定番・入門実践',
+    formatBadge: 'オンライン60分',
+    highlightBadge: 'ストアカ ★5.0レビュー掲載',
+    headlineLead: '60分で我が子専用のAI復習計画・',
+    headlineTail: 'プロンプトを直接つくる実践講座',
+    officialTitle: '資格・進学｜ChatGPT・Claudeで自分専用AI学習法',
+    url: STREET_ACADEMY_LECTURE_URL,
+    summary:
+        'AIに答えを丸写しさせるのではなく、「難しい内容の噛み砕き・重要事項整理・確認問題作成・間違い直し・試験日からの逆算復習計画」という繰り返し使える『AI学習の型』を60分で身につける実践講座です。',
+    points: [
+        '答えを先に見せないヒント設計と、難しい単元の噛み砕き・重要事項整理',
+        '確認問題の作成・弱点やり直し問題・間違い直しを家庭で回す具体的手順',
+        '試験日からの逆算復習計画と、個人情報・誤情報（ハルシネーション）対策',
+    ],
+    ctaLabel: 'ストアカで講座詳細・開催日程を見る',
+} as const;
+
+export const STREET_ACADEMY_CODEX_SUPPLEMENT = {
+    gaId: 'staca_lecture_supplement_codex_220370',
+    title: 'ChatGPT Codex活用｜受験対策アプリを自分でつくる方法',
+    meta: 'オンライン60分・¥3,000',
+    summary:
+        'プログラミング未経験の保護者でも、「今週つまずいた語彙・漢字・間違いノート」を安全条件（答えを先に見せない・個人情報を入れない）を守った小さな学習ツールに変える応用並走実習',
+    url: STREET_ACADEMY_CODEX_URL,
+} as const;
+
 export type ParentFaqItem = {
     q: string;
     a: string;
@@ -65,6 +143,10 @@ export const PARENT_FAQS: ParentFaqItem[] = [
     {
         q: '買い切りプランは自動更新されますか？',
         a: 'いいえ、買い切りプランは自動更新されません。『EduShift AIチューター』（定期テスト・模試30問パック ¥1,480・90日／入試直前3ヶ月集中パス ¥3,980）も『Taskal AI』（30回パック ¥1,980・180日／入試直前3ヶ月パス ¥3,980）も必要な時期だけ使い切れます。月額プランもいつでも解約可能です。',
+    },
+    {
+        q: 'アプリだけでなく、家庭でのAI活用法を直接教えてもらうことはできますか？',
+        a: 'はい。ストアカ（開催12回・受講13名・レビュー評価★5.0／2026年11月30日時点）にて、保護者・受験生向けの60分オンライン講座を開催しています。答えを丸写しさせない「AI学習の型」を身につける入門実践講座と、家庭専用の弱点やり直しツールを自作するCodex並走実習の2講座をご用意しています。',
     },
     {
         q: '学習塾・個人塾の先生向けのHP制作や、塾単位でのAI導入も相談できますか？',
