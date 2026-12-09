@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
-    ArrowDown,
     ArrowRight,
     ArrowUpRight,
     BookOpenCheck,
@@ -11,17 +10,16 @@ import {
     Check,
     ExternalLink,
     FileText,
-    GraduationCap,
     Mail,
     MessageSquare,
     RefreshCw,
-    RotateCcw,
     SlidersHorizontal,
     Star,
     Video,
 } from 'lucide-react';
 import { HeaderScholarly } from '../components/scholarly/HeaderScholarly';
 import { FooterScholarly } from '../components/scholarly/FooterScholarly';
+import { ParallaxHeroStage } from '../components/ParallaxHeroStage';
 import { CountUp } from '../components/CountUp';
 import { SpotlightCard } from '../components/motion/SpotlightCard';
 import { EditorialReveal } from '../components/motion/EditorialReveal';
@@ -39,7 +37,6 @@ import {
     STREET_ACADEMY_TEACHER_URL,
 } from '../data/portalContent';
 import { trackJukuCta, trackParentCta, trackStreetAcademyCta } from '../utils/gtag';
-import heroStudyImg from '../assets/editorial-hero-study.jpg';
 import appsDeskImg from '../assets/editorial-apps-desk.jpg';
 import lectureHomeImg from '../assets/editorial-lecture-home.jpg';
 import classroomImg from '../assets/service-school-students.png';
@@ -121,10 +118,6 @@ const APP_TABS: {
 export const HomePortal = () => {
     const [activeApp, setActiveApp] = useState<AppTabId>('tutor');
 
-    const { scrollY } = useScroll();
-    const heroMediaY = useTransform(scrollY, [0, 760], [0, 84]);
-    const heroTextY = useTransform(scrollY, [0, 620], [0, -24]);
-
     const currentApp = APP_TABS.find((t) => t.id === activeApp) ?? APP_TABS[0];
 
     const homeJsonLd = {
@@ -154,84 +147,11 @@ export const HomePortal = () => {
 
                 <main id="main-content" tabIndex={-1}>
                     {/* =========================================================
-                        1. FULL-BLEED EDITORIAL HERO (SSG/LCP Instant Visible)
+                        1. 3-LAYER NANO BANANA 3 PARALLAX HERO (SSG/LCP Instant Visible)
                        ========================================================= */}
-                    <section className="e-hero">
-                        <motion.div style={{ y: heroMediaY }} className="e-hero-media" aria-hidden="true">
-                            <img
-                                src={heroStudyImg}
-                                alt=""
-                                fetchPriority="high"
-                                className="e-hero-img"
-                            />
-                            <div className="e-hero-vignette" />
-                        </motion.div>
+                    <ParallaxHeroStage />
 
-                        <motion.div style={{ y: heroTextY }} className="s-container relative z-10">
-                            <div className="max-w-3xl">
-                                <h1 className="e-display e-hero-enter text-[44px] leading-[1.06] text-white sm:text-[64px] lg:text-[78px]">
-                                    <span className="inline-block">AIで、学びを</span>
-                                    <span className="inline-block">最適化する。</span>
-                                </h1>
-
-                                <p className="e-hero-enter e-hero-enter--d1 mt-4 max-w-xl text-[15px] font-medium leading-[1.7] text-white/88 sm:text-[17px]">
-                                    家庭学習AIアプリ、保護者・講師向け実践講座、学習塾支援。
-                                    <br className="hidden sm:inline" />
-                                    現場20年の知見を、迷いのない毎日の学びへ。
-                                </p>
-
-                                <div className="e-hero-enter e-hero-enter--d2 mt-7 flex flex-wrap items-center gap-3.5">
-                                    <a
-                                        href={PRODUCT_URLS.aiTutorHero}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="e-btn-orange"
-                                        onClick={() =>
-                                            trackParentCta('hero_ai_tutor', PRODUCT_URLS.aiTutorHero)
-                                        }
-                                    >
-                                        <span>AIチューターを無料で試す</span>
-                                        <ArrowUpRight
-                                            className="e-arrow-up-right h-4 w-4 shrink-0"
-                                            aria-hidden="true"
-                                        />
-                                    </a>
-
-                                    <a href="#pillars" className="e-btn-ghost">
-                                        <span>3つの領域を見る</span>
-                                        <ArrowDown
-                                            className="e-arrow-down h-4 w-4 shrink-0"
-                                            aria-hidden="true"
-                                        />
-                                    </a>
-                                </div>
-
-                                {/* Non-linked Authority Micro-Row (CRO: zero competing links in hero) */}
-                                <div className="e-hero-enter e-hero-enter--d3 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] font-medium text-white/82">
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <RotateCcw className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                                        <span>入会金0円・登録不要サンプルあり</span>
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <Star
-                                            className="h-3.5 w-3.5 fill-amber-300 text-amber-300"
-                                            aria-hidden="true"
-                                        />
-                                        <span>
-                                            ストアカ評価 {STREET_ACADEMY_STATS.rating}（開催
-                                            {STREET_ACADEMY_STATS.eventsHeld}・受講
-                                            {STREET_ACADEMY_STATS.studentsCount}）
-                                        </span>
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <GraduationCap className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                                        <span>{STREET_ACADEMY_STATS.authoritySummary}</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </section>
-
+                    <div className="relative z-20 bg-[#faf8f4]">
                     {/* =========================================================
                         2. EDITORIAL STATEMENT & 3-PILLAR NAVIGATION BAND
                        ========================================================= */}
@@ -1234,9 +1154,12 @@ export const HomePortal = () => {
                             </div>
                         </div>
                     </section>
+                    </div>
                 </main>
 
-                <FooterScholarly mode="home" />
+                <div className="relative z-20">
+                    <FooterScholarly mode="home" />
+                </div>
             </div>
         </MotionConfig>
     );
