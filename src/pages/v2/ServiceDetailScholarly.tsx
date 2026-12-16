@@ -36,7 +36,7 @@ export const ServiceDetailScholarly = () => {
         <div className="theme-scholarly" data-page-motion="service">
             <MetaTags
                 title={svc.label}
-                description={svc.heroLead}
+                description={svc.metaDescription ?? svc.heroLead}
                 url={`/service/${slug}`}
                 jsonLd={[
                     breadcrumbJsonLd([

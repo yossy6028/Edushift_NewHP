@@ -54,6 +54,8 @@ export type ServiceContent = {
     eyebrow: string;
     heroTitle: string;
     heroLead: string;
+    /** 検索結果用の説明文（110〜160字）。なければ heroLead を使う */
+    metaDescription?: string;
     narrativeHeadline: string;
     narrativeParas: string[];
     supportItems: { title: string; body: string }[];
@@ -79,6 +81,8 @@ export type ServiceContent = {
 export const SCHOLARLY_SERVICES: Record<string, ServiceContent> = {
     'consulting': {
         slug: 'consulting',
+        metaDescription:
+            '塾経営の立て直し、講師の独立、AI活用まで、EduShiftが月¥14,800から伴走するコンサルティングです。まずは単発¥9,800のスポット相談から始められます。小規模塾・個人塾の塾長や独立をめざす先生と一緒に課題を整理し、集客・収益改善・業務効率化の打ち手を形にします。',
         label: 'コンサルティング',
         labelEn: 'Consulting',
         category: 'pillar',
@@ -192,6 +196,8 @@ export const SCHOLARLY_SERVICES: Record<string, ServiceContent> = {
     },
     'hp-production': {
         slug: 'hp-production',
+        metaDescription:
+            '学習塾・教室に特化したホームページ制作と保守運用です。初期19,800円〜、月々980円〜で、「立派なHP」より「今日から選ばれるHP」をめざします。保護者が知りたい料金や授業内容を整理して伝え、公開後の月々の更新もおまかせいただけます。',
         label: 'HP制作・保守運用',
         labelEn: 'Web Production & Care',
         category: 'pillar',
@@ -259,6 +265,8 @@ export const SCHOLARLY_SERVICES: Record<string, ServiceContent> = {
     },
     'dx-development': {
         slug: 'dx-development',
+        metaDescription:
+            'バックオフィスアプリ、教材制作、指導サポートツールまで、あなたの塾専用の道具を作ります。国語記述の自動添削SaaS『Taskal AI』を自社開発するEduShiftが、小規模塾・個人塾の事務や指導の手間を減らすツールを、塾の運営に合わせて設計・開発します。',
         label: '塾DX・ツール開発',
         labelEn: 'School DX & Development',
         category: 'pillar',
@@ -337,6 +345,8 @@ export const SCHOLARLY_SERVICES: Record<string, ServiceContent> = {
     },
     'sns-video': {
         slug: 'sns-video',
+        metaDescription:
+            'InstagramやX向けの縦型リールと、YouTube連動の短い動画を、企画から書き出しまでサポートします。実画面の素材と見やすいテロップを組み合わせた、EduShiftが自社でも使う作り方です。1本のスポットから、週1本・週2本の月額まで選べます。',
         label: 'SNS動画広告制作サポート',
         labelEn: 'SNS Video Support',
         category: 'tool',

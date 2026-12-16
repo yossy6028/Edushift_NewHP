@@ -12,7 +12,7 @@ export const PrivacyPolicyScholarly = () => {
         <div className="theme-scholarly" data-page-motion="legal">
             <MetaTags
                 title="プライバシーポリシー"
-                description="EduShift（代表：吉井勝彦）のプライバシーポリシー。個人情報の取得・利用目的・第三者提供・安全管理措置・お問い合わせ窓口について定めています。"
+                description="EduShift（代表：吉井勝彦）のプライバシーポリシーです。お問い合わせやサービスのご利用にあたって取得する個人情報の利用目的、第三者提供の考え方、安全管理措置、お問い合わせ窓口などを定めています。ご利用の前に内容をご確認ください。"
                 url="/privacypolicy"
                 jsonLd={breadcrumbJsonLd([{ name: 'プライバシーポリシー', path: '/privacypolicy' }])}
             />
