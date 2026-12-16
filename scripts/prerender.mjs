@@ -55,6 +55,9 @@ const servicePage = (slug, label, lead, extraJsonLd = []) => ({
 const SNS_VIDEO_LEAD =
     'SNS動画広告を、Instagram・Facebook・Threads・X向けの縦型リールと、YouTube連動の短い動画として、企画から書き出しまでサポートします。実画面の素材と、見やすいテロップ（極太ゴシック＋アクセントのマーカー線）を組み合わせた、EduShiftが自社でも使っている作り方です。まずは1本のスポットから、週1本・週2本の月額まで選べます。';
 
+// メタディスクリプション用（本文のリード文 SNS_VIDEO_LEAD は181字で長すぎるため別に用意）
+const SNS_VIDEO_META_DESC =
+    'InstagramやX向けの縦型リールと、YouTube連動の短い動画を、企画から書き出しまでサポートします。実画面の素材と見やすいテロップを組み合わせた、EduShiftが自社でも使う作り方です。1本のスポットから、週1本・週2本の月額まで選べます。';
 const SNS_VIDEO_FAQS = [
     ['撮影に来てもらえますか？', '標準プランはロケ撮影なし・素材支給です。実写が必要な場合は別見積です。'],
     ['素材は何を渡せばよいですか？', '紹介したい画面の録画または操作手順、ロゴ、伝えたい一文、参考URLがあれば十分です。不足分は無料相談で整理します。'],
@@ -77,7 +80,7 @@ const guideRoutes = () => [
         path: '/guide',
         title: '塾経営ガイド｜集客・HP・DX・AI活用の実践知 | EduShift',
         description:
-            '小規模塾・個人塾の塾長向けに、集客・ホームページ・生徒管理・DX・AI活用の実践的なノウハウを無料公開。塾専門のコンサルティングとツール開発を行うEduShiftが執筆しています。',
+            '小規模塾・個人塾の塾長向けに、集客、ホームページ、生徒管理、DX、AI活用の実践的なノウハウを無料で公開しています。塾専門のコンサルティングとツール開発を行うEduShiftが執筆し、費用の目安や改善の順番など、判断の材料を記事ごとにまとめています。',
         jsonLd: [
             breadcrumb([
                 { name: '学習塾・教室の先生へ', path: '/for-juku' },
@@ -95,6 +98,8 @@ const guideRoutes = () => [
                     '@type': 'Article',
                     headline: g.title,
                     url: `${BASE}/guide/${g.slug}`,
+                    datePublished: g.datePublished,
+                    dateModified: g.dateModified,
                 })),
             },
         ],
@@ -166,19 +171,19 @@ const ROUTES = [
     servicePage(
         'consulting',
         'コンサルティング',
-        '塾経営の立て直し、講師の独立、AI活用——月¥14,800からの伴走コンサルティング。単発¥9,800のスポット相談から始められます。',
+        '塾経営の立て直し、講師の独立、AI活用まで、EduShiftが月¥14,800から伴走するコンサルティングです。まずは単発¥9,800のスポット相談から始められます。小規模塾・個人塾の塾長や独立をめざす先生と一緒に課題を整理し、集客・収益改善・業務効率化の打ち手を形にします。',
     ),
     servicePage(
         'dx-development',
         '塾DX・ツール開発',
-        'バックオフィスアプリ、教材制作、指導サポートツール。自動添削SaaSを自社開発するEduShiftが、あなたの塾専用の道具を作ります。',
+        'バックオフィスアプリ、教材制作、指導サポートツールまで、あなたの塾専用の道具を作ります。国語記述の自動添削SaaS『Taskal AI』を自社開発するEduShiftが、小規模塾・個人塾の事務や指導の手間を減らすツールを、塾の運営に合わせて設計・開発します。',
     ),
     servicePage(
         'hp-production',
         'HP制作・保守運用',
-        '初期19,800円〜、月々980円〜。「立派なHP」より「今日から選ばれるHP」を。',
+        '学習塾・教室に特化したホームページ制作と保守運用です。初期19,800円〜、月々980円〜で、「立派なHP」より「今日から選ばれるHP」をめざします。保護者が知りたい料金や授業内容を整理して伝え、公開後の月々の更新もおまかせいただけます。',
     ),
-    servicePage('sns-video', 'SNS動画広告制作サポート', SNS_VIDEO_LEAD, [
+    servicePage('sns-video', 'SNS動画広告制作サポート', SNS_VIDEO_META_DESC, [
         {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
@@ -225,14 +230,14 @@ const ROUTES = [
         path: '/business-law',
         title: '特定商取引法に基づく表記 | EduShift',
         description:
-            'EduShift（代表：吉井勝彦）の特定商取引法に基づく表記。事業者情報、料金、支払い方法・時期、サービス提供時期、キャンセル・返金の条件を記載しています。',
+            'EduShift（代表：吉井勝彦）の特定商取引法に基づく表記です。事業者の情報、各サービスの料金、支払い方法と支払い時期、サービスの提供時期、キャンセルや返金の条件など、お申し込みの前にご確認いただきたい事項をまとめて記載しています。',
         jsonLd: [breadcrumb([{ name: '特定商取引法に基づく表記', path: '/business-law' }])],
     },
     {
         path: '/privacypolicy',
         title: 'プライバシーポリシー | EduShift',
         description:
-            'EduShift（代表：吉井勝彦）のプライバシーポリシー。個人情報の取得・利用目的・第三者提供・安全管理措置・お問い合わせ窓口について定めています。',
+            'EduShift（代表：吉井勝彦）のプライバシーポリシーです。お問い合わせやサービスのご利用にあたって取得する個人情報の利用目的、第三者提供の考え方、安全管理措置、お問い合わせ窓口などを定めています。ご利用の前に内容をご確認ください。',
         jsonLd: [breadcrumb([{ name: 'プライバシーポリシー', path: '/privacypolicy' }])],
     },
     ...guideRoutes(),
@@ -291,6 +296,18 @@ for (const route of ROUTES) {
         );
     }
 
+    if (!route.isRoot) {
+        // アプリ（SoftwareApplication）と講座（Course）はトップページで紹介しているもの。
+        // 全ページに載せると、Googleのリッチリザルト検証で必須項目（評価・レビュー、講座の料金区分など）の
+        // 不足が全ページ分のエラーになるため、サブページではこの2種類だけを除く（Service 等は残す）。
+        html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (block, json) => {
+            if (!json.includes('"SoftwareApplication"') && !json.includes('"Course"')) return block;
+            const data = JSON.parse(json);
+            if (!Array.isArray(data['@graph'])) return block;
+            data['@graph'] = data['@graph'].filter((node) => !['SoftwareApplication', 'Course'].includes(node['@type']));
+            return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+        });
+    }
     if (route.jsonLd) {
         const script = `<script type="application/ld+json" data-page-jsonld="static">${JSON.stringify(route.jsonLd)}</script>\n</head>`;
         html = html.replace('</head>', script);

@@ -16,7 +16,7 @@ export const GuideIndexScholarly = () => {
         <div className="theme-scholarly" data-page-motion="legal">
             <MetaTags
                 title="塾経営ガイド｜集客・HP・DX・AI活用の実践知"
-                description="小規模塾・個人塾の塾長向けに、集客・ホームページ・生徒管理・DX・AI活用の実践的なノウハウを無料公開。塾専門のコンサルティングとツール開発を行うEduShiftが執筆しています。"
+                description="小規模塾・個人塾の塾長向けに、集客、ホームページ、生徒管理、DX、AI活用の実践的なノウハウを無料で公開しています。塾専門のコンサルティングとツール開発を行うEduShiftが執筆し、費用の目安や改善の順番など、判断の材料を記事ごとにまとめています。"
                 url="/guide"
                 jsonLd={[
                     breadcrumbJsonLd([{ name: '塾経営ガイド', path: '/guide' }]),

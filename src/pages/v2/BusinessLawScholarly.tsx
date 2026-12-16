@@ -12,7 +12,7 @@ export const BusinessLawScholarly = () => {
         <div className="theme-scholarly" data-page-motion="legal">
             <MetaTags
                 title="特定商取引法に基づく表記"
-                description="EduShift（代表：吉井勝彦）の特定商取引法に基づく表記。事業者情報、料金、支払い方法・時期、サービス提供時期、キャンセル・返金の条件を記載しています。"
+                description="EduShift（代表：吉井勝彦）の特定商取引法に基づく表記です。事業者の情報、各サービスの料金、支払い方法と支払い時期、サービスの提供時期、キャンセルや返金の条件など、お申し込みの前にご確認いただきたい事項をまとめて記載しています。"
                 url="/business-law"
                 jsonLd={breadcrumbJsonLd([{ name: '特定商取引法に基づく表記', path: '/business-law' }])}
             />
